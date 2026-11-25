@@ -259,11 +259,20 @@ class TurnoController extends Controller
             //variables calendar
             $fecha= new Carbon($turno->fecha);
             $turno->start = $fecha->format('Y-m-d') .'T'.  $turno->hora_inicio . ':'.$turno->minuto_inicio . ':00';
-            $turno->end = $fecha->format('Y-m-d') .'T'.  $turno->hora_inicio . ':'.$turno->minuto_inicio . ':00';
+            $turno->end = $fecha->format('Y-m-d') .'T'.  $turno->hora_fin . ':'.$turno->minuto_fin . ':00';
              
              
-            $turno->title = isset($turno->Paciente) ? $turno->Paciente->nombre : 'Turno ' . $turno->id;
-            $turno->title = $turno->title .  (isset($turno->Profesional) ? ' - ' .$turno->Profesional->nombre : '' );
+           
+            // $turno->title = isset($turno->Paciente) ? $turno->Paciente->nombre : 'Turno ' . $turno->id;
+           
+            $turno->title =  (isset($turno->Profesional) ? $turno->Profesional->nombre : 'Dr./Dra.' );
+            $duracion = $this->duracionTurno($turno);
+            if ($duracion !== null) {
+                $turno->title .= ' - ' . $duracion;
+            }
+            if ($turno->EstadoTurno) {
+                $turno->title .= ' - ' . $turno->EstadoTurno->denominacion;
+            }
             $turno->backgroundColor = '#ffffff';
             $turno->borderColor = isset($turno->Institucion) ? $turno->Institucion->color : '#5589cdff';
             $turno->textColor = isset($turno->Institucion) ? $turno->Institucion->color : '#5589cdff';
@@ -430,10 +439,17 @@ class TurnoController extends Controller
 
              $fecha= new Carbon($turno->fecha);
             $turno->start = $fecha->format('Y-m-d') .'T'.  $turno->hora_inicio . ':'.$turno->minuto_inicio . ':00';
-            $turno->end = $fecha->format('Y-m-d') .'T'.  $turno->hora_inicio . ':'.$turno->minuto_inicio . ':00';
+            $turno->end = $fecha->format('Y-m-d') .'T'.  $turno->hora_fin . ':'.$turno->minuto_fin . ':00';
               
             $turno->title = isset($turno->Paciente) ? $turno->Paciente->nombre : 'Turno ' . $turno->id;
             $turno->title = $turno->title .  (isset($turno->Profesional) ? ' - ' .$turno->Profesional->nombre : '' );
+            $duracion = $this->duracionTurno($turno);
+            if ($duracion !== null) {
+                $turno->title .= ' - ' . $duracion;
+            }
+            if ($turno->EstadoTurno) {
+                $turno->title .= ' - ' . $turno->EstadoTurno->denominacion;
+            }
             $turno->backgroundColor = '#ffffff';
             $turno->borderColor = isset($turno->Institucion) ? $turno->Institucion->color : '#5589cdff';
             $turno->textColor = isset($turno->Institucion) ? $turno->Institucion->color : '#5589cdff';
@@ -984,12 +1000,51 @@ class TurnoController extends Controller
         $evento = Turno::all();
         foreach($evento as $turno)
         {          
-            
             $turno->resourceId  =   $turno->id_institucion ;
         }
 
      
       return  response()->json( $evento);
+    }
+
+    private function duracionTurno(Turno $turno): ?string
+    {
+        $valores = [$turno->hora_inicio, $turno->minuto_inicio, $turno->hora_fin, $turno->minuto_fin];
+
+        foreach ($valores as $valor) {
+            if (!is_numeric($valor)) {
+                return null;
+            }
+        }
+
+        $horaInicio = (int) $turno->hora_inicio;
+        $minutoInicio = (int) $turno->minuto_inicio;
+        $horaFin = (int) $turno->hora_fin;
+        $minutoFin = (int) $turno->minuto_fin;
+
+        if (
+            $horaInicio < 0 || $horaInicio > 23 ||
+            $horaFin < 0 || $horaFin > 23 ||
+            $minutoInicio < 0 || $minutoInicio > 59 ||
+            $minutoFin < 0 || $minutoFin > 59
+        ) {
+            return null;
+        }
+
+        $duracion = ($horaFin * 60 + $minutoFin) - ($horaInicio * 60 + $minutoInicio);
+        if ($duracion < 0) {
+            return null;
+        }
+
+        $horas = intdiv($duracion, 60);
+        $minutos = $duracion % 60;
+        $duracionTexto = $horas > 0 ? $horas . ' h' : '';
+
+        if ($minutos > 0 || $horas === 0) {
+            $duracionTexto .= ($duracionTexto !== '' ? ' ' : '') . $minutos . ' min';
+        }
+
+        return $duracionTexto;
     }
 
      public function resourcescalendar(Request $request)

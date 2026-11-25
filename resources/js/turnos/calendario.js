@@ -1,17 +1,20 @@
  
 import { Calendar } from '@fullcalendar/core';
+import esLocale from '@fullcalendar/core/locales/es';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import listPlugin from '@fullcalendar/list';
 import interactionPlugin from '@fullcalendar/interaction';
 import resourceTimelinePlugin from '@fullcalendar/resource-timeline';
 import resourceTimeGridPlugin from '@fullcalendar/resource-timegrid';
+import resourceDayGridPlugin from '@fullcalendar/resource-daygrid';
 
 const calendarEl = document.getElementById('calendar');
 const calendar = new Calendar(calendarEl, {
-  plugins: [dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin, resourceTimelinePlugin, resourceTimeGridPlugin],
+  plugins: [dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin, resourceTimelinePlugin, resourceTimeGridPlugin, resourceDayGridPlugin],
    initialView: 'resourceTimeGridDay',
     schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives',
+   locales: [esLocale],
    locale: 'es',
                   height: 'auto', 
                  
@@ -25,6 +28,7 @@ const calendar = new Calendar(calendarEl, {
                   buttonText: {
                      today: 'Hoy',
                      month: 'Mensual',
+                     resourceDayGridMonth: 'Mensual',
                      week: 'Semanal',
                      day: 'Diario',
                      listMonth: 'Lista Mensual',
@@ -36,7 +40,7 @@ const calendar = new Calendar(calendarEl, {
   headerToolbar: {
     left: 'prev,next today',
     center: 'title',
-    right: 'dayGridMonth,resourceTimeGridDay,resourceTimeGridWeek,listWeek,resourceTimelineDay,resourceTimelineWeek,resourceTimelineMonth',
+    right: 'resourceDayGridMonth,listMonth,resourceTimeGridWeek,listWeek,resourceTimeGridDay,listDay',
   },
      dayCellDidMount: function(info) {
                      const today = new Date();
