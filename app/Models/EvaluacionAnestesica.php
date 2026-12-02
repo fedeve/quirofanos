@@ -19,7 +19,7 @@ class EvaluacionAnestesica extends Model
      *   "id_profesional" => "2"
      
      */
-     protected $fillable = ['id_profesional', 'id_obra_social', 'id_institucion',   'fecha_consulta','id_turno','id_paciente',
+     protected $fillable = ['id_profesional', 'id_convenio', 'id_institucion',   'fecha_consulta','id_cirugia','id_paciente',
      'dni_paciente', 'nombre_paciente', 'numero_afiliado',  'edad_paciente', 'peso_paciente', 'talla_paciente'
     ,'observacion', 
      //cardiovascular
@@ -99,9 +99,9 @@ class EvaluacionAnestesica extends Model
         return $this->belongsTo('App\Models\Profesional', 'id_profesional');
     }
 
-    public function Turno()
+    public function Cirugia()
     {
-        return $this->belongsTo('App\Models\Turno' ,'id_turno');
+        return $this->belongsTo('App\Models\Cirugia' ,'id_cirugia');
     }
 
     public function Paciente()
@@ -113,9 +113,9 @@ class EvaluacionAnestesica extends Model
     {
         return $this->belongsTo('App\Models\Institucion', 'id_institucion');
     }
-    public function Obra_social()
+    public function Convenio()
     {
-        return $this->belongsTo('App\Models\Obra_social', 'id_obra_social');
+        return $this->belongsTo('App\Models\Convenio', 'id_convenio');
     }
 
       public function setFechaConsultaAttribute($value)

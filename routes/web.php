@@ -24,15 +24,15 @@ Route::get('/', function(){
     
 });
 //se agrega una ruta cuando hay un boton que tiene una funcion en la controladora. sirve para conectar la controladora(dando funcion) con la vista.
-Route::get('admin/turnos/calendario', [App\Http\Controllers\Admin\TurnoController::class, 'calendario'] )->name('admin.turnos.calendario')->middleware('auth'); 
-Route::get('admin/turnos/fullcalendarAjax', [App\Http\Controllers\Admin\TurnoController::class, 'fullcalendarAjax'] )->name('admin.turnos.fullcalendarAjax')->middleware('auth');
-Route::get('admin/turnos/fullcalendar', [App\Http\Controllers\Admin\TurnoController::class, 'fullcalendar'] )->name('admin.turnos.fullcalendar')->middleware('auth'); 
-Route::get('admin/turnos/resourcescalendar', [App\Http\Controllers\Admin\TurnoController::class, 'resourcescalendar'] )->name('admin.turnos.resourcescalendar')->middleware('auth');
+Route::get('admin/cirugias/calendario', [App\Http\Controllers\Admin\CirugiaController::class, 'calendario'] )->name('admin.cirugias.calendario')->middleware('auth');
+Route::get('admin/cirugias/fullcalendarAjax', [App\Http\Controllers\Admin\CirugiaController::class, 'fullcalendarAjax'] )->name('admin.cirugias.fullcalendarAjax')->middleware('auth');
+Route::get('admin/cirugias/fullcalendar', [App\Http\Controllers\Admin\CirugiaController::class, 'fullcalendar'] )->name('admin.cirugias.fullcalendar')->middleware('auth');
+Route::get('admin/cirugias/resourcescalendar', [App\Http\Controllers\Admin\CirugiaController::class, 'resourcescalendar'] )->name('admin.cirugias.resourcescalendar')->middleware('auth');
 
 
-Route::get('admin/turnos/cronograma', [App\Http\Controllers\Admin\TurnoController::class, 'cronograma'] )->name('admin.turnos.cronograma')->middleware('auth');
+Route::get('admin/cirugias/cronograma', [App\Http\Controllers\Admin\CirugiaController::class, 'cronograma'] )->name('admin.cirugias.cronograma')->middleware('auth');
 
-Route::get('admin/turnos/createTurnoPaciente/{id}', [App\Http\Controllers\Admin\TurnoController::class, 'createTurnoPaciente'] )->name('admin.turnos.createTurnoPaciente')->middleware('auth');
+Route::get('admin/cirugias/createCirugiaPaciente/{id}', [App\Http\Controllers\Admin\CirugiaController::class, 'createCirugiaPaciente'] )->name('admin.cirugias.createCirugiaPaciente')->middleware('auth');
 //Route::get('admin/pacientes/createPDF', [PacienteController::class, 'createPDF'] )->name('admin.pacientes.createPDF')->middleware('auth');
 Route::resource('admin/users', App\Http\Controllers\Admin\UserController::class)->names('admin.users')->middleware('auth');
  
@@ -45,16 +45,17 @@ Route::get('admin/pacientes/download/{id}/{file_name}', [App\Http\Controllers\Ad
 Route::get('admin/pacientes/archivos/{id}', [App\Http\Controllers\Admin\PacienteController::class, 'archivos'] )->name('admin.pacientes.archivos')->middleware('auth');
 Route::resource('admin/pacientes', App\Http\Controllers\Admin\PacienteController::class)->names('admin.pacientes')->middleware('auth');
 
-Route::resource('admin/turnos', App\Http\Controllers\Admin\TurnoController::class)->names('admin.turnos')->middleware('auth');
+Route::resource('admin/cirugias', App\Http\Controllers\Admin\CirugiaController::class)->names('admin.cirugias')->middleware('auth');
 Route::resource('admin/profesionales', App\Http\Controllers\Admin\ProfesionalController::class)->names('admin.profesionales')->middleware('auth');
 
 Route::resource('admin/profesionales_afines', App\Http\Controllers\Admin\ProfesionalAfinController::class)->names('admin.profesionales_afines')->middleware('auth');
 Route::resource('admin/especialidades', App\Http\Controllers\Admin\EspecialidadController::class)->names('admin.especialidades')->middleware('auth');
 Route::resource('admin/instituciones', App\Http\Controllers\Admin\InstitucionController::class)->names('admin.instituciones')->middleware('auth');
-Route::resource('admin/obras_sociales', App\Http\Controllers\Admin\Obra_socialController::class)->names('admin.obras_sociales')->middleware('auth');
-Route::resource('admin/tipos_turno', App\Http\Controllers\Admin\TipoTurnoController::class)->names('admin.tipos_turno')->middleware('auth');
+Route::resource('admin/convenios', App\Http\Controllers\Admin\ConvenioController::class)->names('admin.convenios')->middleware('auth');
+Route::resource('admin/tipos_convenio', App\Http\Controllers\Admin\TipoConvenioController::class)->except(['show'])->names('admin.tipos_convenio')->middleware('auth');
+Route::resource('admin/tipos_cirugia', App\Http\Controllers\Admin\TipoCirugiaController::class)->parameters(['tipos_cirugia' => 'tipo_cirugia'])->names('admin.tipos_cirugia')->middleware('auth');
 Route::resource('admin/contactos', App\Http\Controllers\Admin\ContactoController::class)->names('admin.contactos')->middleware('auth');
-Route::get('admin/turnos/cambiar_estado/{id}/{id_estado}', [App\Http\Controllers\Admin\TurnoController::class, 'cambiar_estado'] )->name('admin.turnos.cambiar_estado')->middleware('auth');
+Route::get('admin/cirugias/cambiar_estado/{id}/{id_estado}', [App\Http\Controllers\Admin\CirugiaController::class, 'cambiar_estado'] )->name('admin.cirugias.cambiar_estado')->middleware('auth');
 Route::resource('admin/valores', App\Http\Controllers\Admin\ValorController::class)->names('admin.valores')->middleware('auth');
 Route::resource('admin/practicas', App\Http\Controllers\Admin\PracticaController::class)->names('admin.practicas')->middleware('auth');
 Route::resource('admin/vacaciones', App\Http\Controllers\Admin\VacacionController::class)->names('admin.vacaciones')->middleware('auth');
@@ -71,4 +72,4 @@ Route::get('admin/contactos/index_2/{id}', [App\Http\Controllers\Admin\ContactoC
 Route::get('admin/contactos/create_2/{id}', [App\Http\Controllers\Admin\ContactoController::class, 'create_2'] )->name('admin.contactos.create_2')->middleware('auth');
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home')->middleware('auth');
 
-Route::get('admin/turnos/create_fecha/{hora}/{minuto}/{fecha}', [App\Http\Controllers\Admin\TurnoController::class, 'create_fecha'] )->name('admin.turnos.create_fecha')->middleware('auth');
+Route::get('admin/cirugias/create_fecha/{hora}/{minuto}/{fecha}', [App\Http\Controllers\Admin\CirugiaController::class, 'create_fecha'] )->name('admin.cirugias.create_fecha')->middleware('auth');

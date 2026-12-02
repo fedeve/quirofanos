@@ -18,7 +18,7 @@ class Paciente extends Model
      * @var array<int, string>
      */
     protected $fillable = ['nombre','dni','direccion','telefono','celular','mail', 'id_localidad' 
-                          ,'fecha_nacimiento',  'id_obra_social' , 'numero_afiliado'];
+                          ,'fecha_nacimiento',  'id_convenio' , 'numero_afiliado'];
                            
     protected $table = 'pacientes';
 
@@ -27,9 +27,9 @@ class Paciente extends Model
         return $this->belongsTo('App\Models\Localidad', 'id_localidad');
     }
 
-    public function Obra_social()
+    public function Convenio()
     {
-        return $this->belongsTo('App\Models\Obra_social', 'id_obra_social');
+        return $this->belongsTo('App\Models\Convenio', 'id_convenio');
     }
 
     public function Historias_clinicas()

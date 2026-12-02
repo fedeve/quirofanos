@@ -29,7 +29,7 @@
                         <th>Id</th>
                         <th>Valor</th>
                         <th>Fecha desde</th>
-                        <th>Obra Social</th>
+                        <th>Convenio</th>
                         <th>Práctica</th>
                          
                         <th>Acciones</th>
@@ -41,7 +41,7 @@
                         <td>{{ $valor->id }}</td>
                         <td>{{ $valor->valor }}</td>
                         <td>{{ $valor->fecha_desde }}</td>
-                        <td>{{ isset($valor->Obra_social) ? $valor->Obra_social->denominacion_amigable : '' }}</td>
+                        <td>{{ isset($valor->Convenio) ? $valor->Convenio->denominacion_amigable : '' }}</td>
                         <td>{{ isset($valor->Practica) ? $valor->Practica->denominacion : '' }}</td>
                         <td>
                             <div class="row">

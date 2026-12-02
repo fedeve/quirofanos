@@ -35,24 +35,24 @@ class EventServiceProvider extends ServiceProvider
             // $event->menu->add('MAIN NAVIGATION');
             $event->menu->add(
                 [
-                    'key'     => 'Turnos',
-                    'text'        => 'Turnos',
-                    'url'         => 'admin/turnos',
+                    'key'     => 'Cirugías',
+                    'text'        => 'Cirugías',
+                    'url'         => 'admin/cirugias',
                     'icon'        => 'fa fa-calendar',
                     'submenu' => [
                          [
                             'text' => 'Listado',
-                            'url' => 'admin/turnos',
+                            'url' => 'admin/cirugias',
                             'icon' => 'fa fa-calendar',
                         ],
                         [
                             'text' => 'Calendario',
-                            'url' => 'admin/turnos/calendario',
+                            'url' => 'admin/cirugias/calendario',
                             'icon' => 'fa fa-calendar',
                         ],
                         [
                             'text' => 'Cronograma',
-                            'url' => 'admin/turnos/cronograma',
+                            'url' => 'admin/cirugias/cronograma',
                             'icon' => 'fa fa-calendar',
                         ],
                         ],
@@ -65,8 +65,8 @@ class EventServiceProvider extends ServiceProvider
                 ],
                 [
 
-                    'text'        => 'Tipos de Turnos',
-                    'url'         => 'admin/tipos_turno',
+                    'text'        => 'Tipos de Cirugías',
+                    'url'         => 'admin/tipos_cirugia',
                     'icon'        => 'fa fa-ambulance',
                 ],
 
@@ -77,8 +77,8 @@ class EventServiceProvider extends ServiceProvider
 
                 ],
                 [
-                    'text'        => 'Obras Sociales',
-                    'url'         => 'admin/obras_sociales',
+                    'text'        => 'Convenios',
+                    'url'         => 'admin/convenios',
                     'icon'        => 'fa fa-address-card',
 
                 ],

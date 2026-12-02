@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Paciente;
 use App\Models\Localidad;
-use App\Models\Obra_social;
+use App\Models\Convenio;
 use App\Models\Profesional;
  
 use App\Models\Historia_clinica; 
@@ -33,11 +33,11 @@ class PacienteController extends Controller
         $profesionales = Profesional::orderBy('nombre')->pluck('nombre', 'id')->all();
         $profesionales = array('' => trans('message.select')) + $profesionales; 
 
-        $obras_sociales = Obra_social::orderBy('denominacion_amigable')->pluck('denominacion_amigable', 'id')->all();
-        $obras_sociales = array('' => trans('message.select')) + $obras_sociales;
+        $convenios = Convenio::orderBy('denominacion_amigable')->pluck('denominacion_amigable', 'id')->all();
+        $convenios = array('' => trans('message.select')) + $convenios;
 
         $eva =[];
-        return view('admin.pacientes.edit', compact('localidades', 'obras_sociales', 'profesionales', 'eva'));
+        return view('admin.pacientes.edit', compact('localidades', 'convenios', 'profesionales', 'eva'));
     }
 
     public function store(Request $request) //guardar nuevo
@@ -51,7 +51,7 @@ class PacienteController extends Controller
             
             $paciente->mail = (strtolower ($request->mail));
             
-            $paciente->id_obra_social = strtoupper( strtolower ($request->id_obra_social));
+            $paciente->id_convenio = strtoupper( strtolower ($request->id_convenio));
            
             $paciente->save();
             if(isset($request->observacion))
@@ -118,12 +118,12 @@ class PacienteController extends Controller
 
         $localidades = Localidad::orderBy('denominacion')->pluck('denominacion', 'id')->all();
         $localidades = array('' => trans('message.select')) + $localidades; 
-        $obras_sociales = Obra_social::orderBy('denominacion_amigable')->get()->pluck('denominacion_amigable_y_periodo_informe', 'id') ;
-       // $obras_sociales = array('' => trans('message.select')) + $obras_sociales;
+        $convenios = Convenio::orderBy('denominacion_amigable')->get()->pluck('denominacion_amigable_y_periodo_informe', 'id') ;
+       // $convenios = array('' => trans('message.select')) + $convenios;
 
         $eva = $this->cantidad_archivos($id, 'Archivo_Adjunto', 15);
 
-        return view('admin.pacientes.edit', compact('paciente','eva',  'localidades', 'obras_sociales', 'profesionales'));
+        return view('admin.pacientes.edit', compact('paciente','eva',  'localidades', 'convenios', 'profesionales'));
     }
 
     /**
@@ -148,7 +148,7 @@ class PacienteController extends Controller
             $paciente->telefono = $request->telefono; 
             $paciente->mail = (strtolower ($request->mail));
             $paciente->fecha_nacimiento = $request->fecha_nacimiento;
-            $paciente->id_obra_social = strtoupper( strtolower ($request->id_obra_social));
+            $paciente->id_convenio = strtoupper( strtolower ($request->id_convenio));
             $paciente->numero_afiliado = $request->numero_afiliado;
 
 

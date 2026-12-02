@@ -28,7 +28,7 @@ class Valor extends Model
      *
      * @var array
      */
-    protected $fillable = ['valor','fecha_desde', 'id_obra_social','id_practica'];
+    protected $fillable = ['valor','fecha_desde', 'id_convenio','id_practica'];
 
     /**
      * The table associated with the model.
@@ -37,9 +37,9 @@ class Valor extends Model
      */
     protected $table = 'valores';
 
-    public function Obra_social()
+    public function Convenio()
     {
-        return $this->belongsTo('App\Models\Obra_social', 'id_obra_social');
+        return $this->belongsTo('App\Models\Convenio', 'id_convenio');
     }
 
     public function Practica()

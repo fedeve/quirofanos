@@ -8,7 +8,7 @@
     modal.find('.modal-title').text('Vizualizando Paciente ' + recipient.nombre)
     modal.find('.nombre').val(recipient.nombre)
     modal.find('.dni').val(recipient.dni)
-    modal.find('.obra_social').val(recipient.deno_obra)
+    modal.find('.convenio').val(recipient.deno_convenio)
     modal.find('.numero_afiliado').val(recipient.numero_afiliado)
     modal.find('.fecha_nacimiento').val(recipient.fecha_nacimiento)
     modal.find('.telefono').val(recipient.telefono)

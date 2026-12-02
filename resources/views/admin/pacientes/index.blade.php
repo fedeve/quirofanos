@@ -29,7 +29,7 @@
                         <th>Id</th>
                         <th>Nombre y Apellido</th>
                         <th>DNI</th>
-                        <th>Obra Social</th>
+                        <th>Convenio</th>
                         <th>Número de Afiliado</th>
                         <th>Telefono</th> 
                         <th>Acciones</th>
@@ -41,7 +41,7 @@
                         <td>{{ $paciente->id }}</td>
                         <td>{{ $paciente->nombre }}</td>
                         <td>{{ $paciente->dni }}</td>
-                        <td>{{ isset($paciente->Obra_social) ? $paciente->Obra_social->denominacion_amigable_y_periodo_informe : '' }}</td>
+                        <td>{{ isset($paciente->Convenio) ? $paciente->Convenio->denominacion_amigable_y_periodo_informe : '' }}</td>
                         <td>{{ $paciente->numero_afiliado }}</td>
                         <td>{{ $paciente->telefono }}
                         <a href="https://api.whatsapp.com/send?phone=549{{$paciente->telefono}}" title="Enviar Mensaje"   >
@@ -82,17 +82,17 @@
                             <div class="row">
                                 <div class="col-md-4 form-group">
                                     <form method="get"
-                                        action="{{ route('admin.turnos.createTurnoPaciente', $paciente->id) }}">
+                                        action="{{ route('admin.cirugias.createCirugiaPaciente', $paciente->id) }}">
 
                                         <button type="submit" class="btn btn-outline-success"
-                                            title="Crear Turno Paciente">
+                                            title="Crear cirugía para paciente">
                                             <i class="fa fa-calendar"></i>
                                         </button>
                                     </form>
                                 </div>
                                 <div class="col-md-4 form-group">
                                     @php
-                                    $paciente->deno_obra = isset($paciente->Obra_social) ? $paciente->Obra_social->denominacion_amigable_y_periodo_informe : '' ;
+                                    $paciente->deno_convenio = isset($paciente->Convenio) ? $paciente->Convenio->denominacion_amigable_y_periodo_informe : '' ;
                                     $paciente->deno_localidad = isset($paciente->Localidad) ? $paciente->Localidad->denominacion : '' ;
                                     @endphp
                                     <button type="button" class="btn btn-outline-warning"

@@ -8,8 +8,8 @@ use App\Models\Institucion;
 use App\Models\Profesional;
 use App\Models\EvaluacionAnestesica;
 use App\Models\Localidad;
-use App\Models\Obra_social;
-use App\Models\Turno;
+use App\Models\Convenio;
+use App\Models\Cirugia;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
@@ -41,7 +41,7 @@ class EvaluacionAnestesicaController extends Controller
             $id_profesional = Profesional::where('id', '=', Auth::user()->id_profesional)->get()->pluck('nombre', 'id');
         }
 
-        $id_obra_social = Obra_social::orderBy('denominacion')->get()->pluck('denominacion_y_denominacion_amigable', 'id');
+        $id_convenio = Convenio::orderBy('denominacion')->get()->pluck('denominacion_y_denominacion_amigable', 'id');
 
         $localidad_institucion = Localidad::orderBy('id')->pluck('denominacion', 'id');
 
@@ -57,7 +57,7 @@ class EvaluacionAnestesicaController extends Controller
             'id_profesional',
             'id_practica',
             'id_institucion',
-            'id_obra_social',
+            'id_convenio',
             'archivos_laboratorios',
             'archivos_otros',
             'archivos_ecg',
@@ -524,8 +524,8 @@ class EvaluacionAnestesicaController extends Controller
             $id_profesional = Profesional::where('id', '=', Auth::user()->id_profesional)->get()->pluck('nombre', 'id');
         }
 
-        $id_obra_social = Obra_social::orderBy('denominacion')->get()->pluck('denominacion_y_denominacion_amigable', 'id');
-        // $id_obra_social = array('' => trans('message.select')) + $id_obra_social; 
+        $id_convenio = Convenio::orderBy('denominacion')->get()->pluck('denominacion_y_denominacion_amigable', 'id');
+        // $id_convenio = array('' => trans('message.select')) + $id_convenio;
         $localidad_institucion = Localidad::orderBy('id')->pluck('denominacion', 'id');
         $evaluacion = EvaluacionAnestesica::find($id);
 
@@ -549,7 +549,7 @@ class EvaluacionAnestesicaController extends Controller
             'puede_modificar',
             'id_practica',
             'id_institucion',
-            'id_obra_social',
+            'id_convenio',
             'id_profesional',
             'localidad_institucion',
             'url_busqueda'
@@ -558,28 +558,28 @@ class EvaluacionAnestesicaController extends Controller
 
     public function asociar(Request $request, $id)
     {
-        $turno = Turno::find($id);
+        $cirugia = Cirugia::find($id);
 
         $evaluacion = new EvaluacionAnestesica();
-        $evaluacion->id_turno = $turno->id;
-        $evaluacion->id_profesional = $turno->id_profesional;
-        $evaluacion->id_institucion = $turno->id_institucion;
-        $evaluacion->id_obra_social = $turno->id_obra_social;
-        $evaluacion->fecha_consulta = $turno->fecha;
-        if (isset($turno->Paciente)) {
-            $evaluacion->id_paciente = $turno->Paciente->id;
-            $evaluacion->dni_paciente = $turno->Paciente->dni;
-            $evaluacion->nombre_paciente = $turno->Paciente->nombre;
-            $evaluacion->numero_afiliado = $turno->Paciente->numero_afiliado;
-            if ($turno->Paciente->fecha_nacimiento != '') {
-                $fecha_nac = new Carbon($turno->Paciente->fecha_nacimiento);
+        $evaluacion->id_cirugia = $cirugia->id;
+        $evaluacion->id_profesional = $cirugia->id_profesional;
+        $evaluacion->id_institucion = $cirugia->id_institucion;
+        $evaluacion->id_convenio = $cirugia->id_convenio;
+        $evaluacion->fecha_consulta = $cirugia->fecha;
+        if (isset($cirugia->Paciente)) {
+            $evaluacion->id_paciente = $cirugia->Paciente->id;
+            $evaluacion->dni_paciente = $cirugia->Paciente->dni;
+            $evaluacion->nombre_paciente = $cirugia->Paciente->nombre;
+            $evaluacion->numero_afiliado = $cirugia->Paciente->numero_afiliado;
+            if ($cirugia->Paciente->fecha_nacimiento != '') {
+                $fecha_nac = new Carbon($cirugia->Paciente->fecha_nacimiento);
                 $edad = $fecha_nac->diffInYears(Carbon::now());
                 $evaluacion->edad_paciente = $edad;
             }
         }
         $evaluacion->save();
-        $turno->preanestesico = 'Si';
-        $turno->save();
+        $cirugia->preanestesico = 'Si';
+        $cirugia->save();
 
 
         $url_busqueda = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
@@ -592,7 +592,7 @@ class EvaluacionAnestesicaController extends Controller
         }
 
         $id_institucion = Institucion::orderBy('nombre')->pluck('nombre', 'id');
-        $id_obra_social = Obra_social::orderBy('denominacion')->get()->pluck('denominacion_y_denominacion_amigable', 'id');
+        $id_convenio = Convenio::orderBy('denominacion')->get()->pluck('denominacion_y_denominacion_amigable', 'id');
         $localidad_institucion = Localidad::orderBy('id')->pluck('denominacion', 'id');
 
 
@@ -616,7 +616,7 @@ class EvaluacionAnestesicaController extends Controller
             'puede_modificar',
             'id_practica',
             'id_institucion',
-            'id_obra_social',
+            'id_convenio',
             'id_profesional',
             'localidad_institucion',
             'url_busqueda'
@@ -651,7 +651,7 @@ class EvaluacionAnestesicaController extends Controller
             $evaluacion->id_institucion = isset($institucion) ? $institucion->id : null; //si no anda va 0
 
             $evaluacion->id_profesional = $request->id_profesional;
-            $evaluacion->id_obra_social = $request->id_obra_social;
+            $evaluacion->id_convenio = $request->id_convenio;
             $evaluacion->fecha_consulta = $request->fecha_consulta;
             $evaluacion->dni_paciente = $request->dni_paciente;
             $evaluacion->nombre_paciente = $request->nombre_paciente;

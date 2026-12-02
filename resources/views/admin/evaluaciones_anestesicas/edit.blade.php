@@ -51,8 +51,8 @@
 
                         <div class="row">
                             <div class="col-lg-6 col-md-6 form-group">
-                                <label for="id_obra_social">Obra Social</label>
-                                {{ Form::select('id_obra_social', $id_obra_social, isset($evaluacion->id_obra_social) ? $evaluacion->id_obra_social : null, ['id' => 'id_obra_social', 'class' => 'form-control select2', 'required']) }}
+                                <label for="id_convenio">Convenio</label>
+                                {{ Form::select('id_convenio', $id_convenio, isset($evaluacion->id_convenio) ? $evaluacion->id_convenio : null, ['id' => 'id_convenio', 'class' => 'form-control select2', 'required']) }}
                             </div>
                             <div class="col-lg-6 col-md-6 form-group">
                                 <label for="dni_paciente">Nro Documento</label>
@@ -216,7 +216,7 @@
                                         {{ isset($evaluacion) ? $evaluacion->cirugia_card_tiempo : '' }}>
                                     <span class="slider2 round"></span>
                                 </label>
-                                <label for="cirugia_card_tiempo"> Cirugia Card. Tiempo</label>
+                                <label for="cirugia_card_tiempo"> Cirugía card. tiempo</label>
                             </div>
 
                             <div class="col-lg-4 col-md-4 col-xs-6 form-group sliderlabel">

@@ -69,8 +69,8 @@
 
                         <div class="row  col-md-12">
                             <div class="col-md-6 form-group has-feedback">
-                                <label for="id_obra_social">Obra Social</label>
-                                {{ Form::select('id_obra_social', $obras_sociales, null, ['id' => 'id_obra_social', 'class' => 'form-control select2']) }}
+                                <label for="id_convenio">Convenio</label>
+                                {{ Form::select('id_convenio', $convenios, null, ['id' => 'id_convenio', 'class' => 'form-control select2']) }}
 
                             </div>
                             <div class="col-md-6 form-group has-feedback">
@@ -112,15 +112,15 @@
                                 <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
                             </div>
                             <div class="col-md-6 form-group has-feedback">
-                                <label for="cantidad_turnos_reales">Cantidad Reales</label>
-                                {{ Form::text('cantidad_turnos_reales[]', null, ['id' => 'cantidad_turnos_reales', 'class' => 'form-control']) }}
+                                <label for="cantidad_cirugias_reales">Cantidad Reales</label>
+                                {{ Form::text('cantidad_cirugias_reales[]', null, ['id' => 'cantidad_cirugias_reales', 'class' => 'form-control']) }}
                                 <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
                             </div>
                         </div>
                         <div class="row  col-md-12">
                             <div class="col-md-6 form-group has-feedback">
-                                <label for="cantidad_turnos_realizados">Cantidad Realizadas</label>
-                                {{ Form::text('cantidad_turnos_realizados[]', null, ['id' => 'cantidad_turnos_realizados', 'class' => 'form-control']) }}
+                                <label for="cantidad_cirugias_realizados">Cantidad Realizadas</label>
+                                {{ Form::text('cantidad_cirugias_realizados[]', null, ['id' => 'cantidad_cirugias_realizados', 'class' => 'form-control']) }}
                                 <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
                             </div>
                             <div class="col-md-6 form-group has-feedback">
@@ -144,15 +144,15 @@
                                         <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
                                     </div>
                                     <div class="col-md-6 form-group has-feedback">
-                                        <label for="cantidad_turnos_reales">Cantidad Reales</label>
-                                        {{ Form::text('cantidad_turnos_reales[]', $sesion->cantidad_turnos_reales, ['id' => 'cantidad_turnos_reales', 'class' => 'form-control', 'disabled']) }}
+                                        <label for="cantidad_cirugias_reales">Cantidad Reales</label>
+                                        {{ Form::text('cantidad_cirugias_reales[]', $sesion->cantidad_cirugias_reales, ['id' => 'cantidad_cirugias_reales', 'class' => 'form-control', 'disabled']) }}
                                         <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
                                     </div>
                                 </div>
                                 <div class="row  col-md-12">
                                     <div class="col-md-6 form-group has-feedback">
-                                        <label for="cantidad_turnos_realizados">Cantidad Realizadas</label>
-                                        {{ Form::text('cantidad_turnos_realizados[]', $sesion->cantidad_turnos_realizados, ['id' => 'cantidad_turnos_realizados', 'class' => 'form-control', 'disabled']) }}
+                                        <label for="cantidad_cirugias_realizados">Cantidad Realizadas</label>
+                                        {{ Form::text('cantidad_cirugias_realizados[]', $sesion->cantidad_cirugias_realizados, ['id' => 'cantidad_cirugias_realizados', 'class' => 'form-control', 'disabled']) }}
                                         <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
                                     </div>
                                     <div class="col-md-6 form-group has-feedback">

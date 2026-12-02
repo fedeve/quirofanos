@@ -56,8 +56,8 @@
 
                         <div class="row  col-md-12">
                             <div class="col-md-6 form-group has-feedback">
-                                <label for="id_obra_social">Obra Social</label>
-                                {{ Form::select('id_obra_social', $obras_sociales, null, ['id' => 'id_obra_social', 'class' => 'form-control select2']) }}
+                                <label for="id_convenio">Convenio</label>
+                                {{ Form::select('id_convenio', $convenios, null, ['id' => 'id_convenio', 'class' => 'form-control select2']) }}
 
                             </div>
                             <div class="col-md-6 form-group has-feedback">

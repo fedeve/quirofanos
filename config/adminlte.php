@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'title' => 'Gestión de Turnos',
+    'title' => 'Gestión de Cirugías',
     'title_prefix' => '',
     'title_postfix' => '',
 
@@ -63,12 +63,12 @@ return [
     |
     */
 
-    'logo' => 'Gestión de Turnos',
+    'logo' => 'Gestión de Cirugías',
     'logo_img' => 'vendor/adminlte/dist/img/iconoshead-04.png',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
-    'logo_img_alt' => 'Turnos Logo',
+    'logo_img_alt' => 'Logo de Cirugías',
 
     /*
     |--------------------------------------------------------------------------
@@ -86,7 +86,7 @@ return [
     'auth_logo' => [
         'enabled' => false,
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/calendariodeturnos',
+            'path' => 'vendor/adminlte/dist/img/calendariodecirugias',
             'alt' => 'Auth Logo',
             'class' => '',
             'width' => 50,
@@ -109,7 +109,7 @@ return [
     'preloader' => [
         'enabled' => true,
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/calendariodeturnos',
+            'path' => 'vendor/adminlte/dist/img/calendariodecirugias',
             'alt' => 'AdminLTE Preloader Image',
             'effect' => 'animation__shake',
             'width' => 60,
@@ -298,8 +298,11 @@ return [
         ],
 
         // Sidebar items:
-        
-
+        [
+            'text' => 'Tipos de Convenio',
+            'url'  => 'admin/tipos_convenio',
+            'icon' => 'fas fa-fw fa-tags',
+        ],
 
 
         /*['header' => 'account_settings'],

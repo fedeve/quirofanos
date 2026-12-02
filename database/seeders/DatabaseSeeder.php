@@ -21,9 +21,10 @@ class DatabaseSeeder extends Seeder
       $this->call(ProvinciasSeeder::class);
       $this->call(LocalidadesSeeder::class);
       $this->call(InstitucionesSeeder::class);
-      $this->call(Obras_socialesSeeder::class);
+      $this->call(TiposConvenioSeeder::class);
+      //$this->call(ConveniosSeeder::class);
       $this->call(EspecialidadesSeeder::class);
-      $this->call(Estados_turnosSeeder::class); 
+      $this->call(Estados_cirugiasSeeder::class);
        $this->call(ProfesionalesSeeder::class);
        $this->call(UsersSeeder::class);
    }

@@ -22,7 +22,7 @@
                             <th>Fecha</th>
                             <th>Paciente</th>
                             <th>DNI</th>
-                            <th>Obra Social</th>
+                            <th>Convenio</th>
                             <th>Institucion</th>
                             <th>Anestesiólogo</th>                             
                             <th>Acciones</th>
@@ -36,7 +36,7 @@
                             <td>{{$evaluacion->fecha_consulta}}</td>
                             <td>{{$evaluacion->nombre_paciente}}</td>
                             <td>{{$evaluacion->dni_paciente}}</td>
-                            <td>{{isset($evaluacion->Obra_social) ? $evaluacion->Obra_social->denominacion_amigable : ''}}</td>
+                            <td>{{isset($evaluacion->Convenio) ? $evaluacion->Convenio->denominacion_amigable : ''}}</td>
                             <td>{{isset($evaluacion->Institucion) ? $evaluacion->Institucion->nombre : ''}}</td>
                             <td>{{isset($evaluacion->Profesional) ? $evaluacion->Profesional->nombre : ''}}</td>
                             

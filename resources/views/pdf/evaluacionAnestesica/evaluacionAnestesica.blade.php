@@ -83,7 +83,7 @@
                 @foreach ($evaluacion->Practicas as $practica)
                 {{$practica_propuesta = $practica_propuesta . (isset($practica->Practica) ? $practica->Practica->denominacion : '') . ' - '}}
                 @endforeach
-                <span>Cirugia propuesta: {{ $practica_propuesta }}</span>
+                <span>Cirugía propuesta: {{ $practica_propuesta }}</span>
                 <span><br></span>
                 <span><br></span>
             </div>

@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Valor;
-use App\Models\Obra_social;
+use App\Models\Convenio;
 use App\Models\Practica;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException; 
@@ -21,13 +21,13 @@ class ValorController extends Controller
 
     public function create()
     {
-        $obras_sociales = Obra_social::orderBy('denominacion_amigable')->pluck('denominacion_amigable', 'id')->all();
-        $obras_sociales = array('' => trans('message.select')) + $obras_sociales;
+        $convenios = Convenio::orderBy('denominacion_amigable')->pluck('denominacion_amigable', 'id')->all();
+        $convenios = array('' => trans('message.select')) + $convenios;
 
         $practicas = Practica::orderBy('denominacion')->pluck('denominacion', 'id')->all();
         $practicas = array('' => trans('message.select')) + $practicas;
 
-           return view('admin.valores.edit', compact( 'obras_sociales', 'practicas'));
+           return view('admin.valores.edit', compact( 'convenios', 'practicas'));
     }
 
     public function store(Request $request)
@@ -68,13 +68,13 @@ class ValorController extends Controller
         $valor = Valor::findOrFail($id);
         
         
-        $obras_sociales = Obra_social::orderBy('denominacion_amigable')->pluck('denominacion_amigable', 'id')->all();
-        $obras_sociales = array('' => trans('message.select')) + $obras_sociales;
+        $convenios = Convenio::orderBy('denominacion_amigable')->pluck('denominacion_amigable', 'id')->all();
+        $convenios = array('' => trans('message.select')) + $convenios;
 
         $practicas = Practica::orderBy('denominacion')->pluck('denominacion', 'id')->all();
         $practicas = array('' => trans('message.select')) + $practicas;
 
-           return view('admin.valores.edit', compact( 'obras_sociales', 'practicas','valor'));
+           return view('admin.valores.edit', compact( 'convenios', 'practicas','valor'));
     }
 
     /**
@@ -93,7 +93,7 @@ class ValorController extends Controller
             $valor->valor = $request->valor;
             $valor->id_practica = $request->id_practica;
             $valor->fecha_desde = $request->fecha_desde;
-            $valor->id_obra_social = $request->id_obra_social;
+            $valor->id_convenio = $request->id_convenio;
             
 
             $valor->save();

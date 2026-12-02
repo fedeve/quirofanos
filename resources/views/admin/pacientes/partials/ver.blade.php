@@ -22,8 +22,8 @@
 
 
                     <div class="form-group">
-                        <label for="obra_social" class="col-form-label">Obra Social</label>
-                        <input type="text" class="form-control obra_social" id="obra_social" disabled>
+                        <label for="convenio" class="col-form-label">Convenio</label>
+                        <input type="text" class="form-control convenio" id="convenio" disabled>
                     </div>
 
 

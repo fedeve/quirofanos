@@ -1,10 +1,10 @@
 $(document).ready(function () {
-  if (!turnos) {
-    var turnos = {};
+  if (!cirugias) {
+    var cirugias = {};
 }
 
 
-turnos = { 
+cirugias = {
     addPaciente: function () {
       $(".paciente-select").hide();
       $(".paciente_section").show();
@@ -39,7 +39,7 @@ turnos = {
 
 $(function () {
     "use strict";
-    turnos.init();
+    cirugias.init();
 });
   //your code here
 });

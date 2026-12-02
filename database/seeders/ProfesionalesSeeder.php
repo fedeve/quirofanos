@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Obra_social;
+use App\Models\Convenio;
 use App\Models\Profesional;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;

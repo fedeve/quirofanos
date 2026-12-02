@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Turno;
+use App\Models\Cirugia;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,17 +18,17 @@ class HomeController extends Controller
         if(isset(Auth::user()->Profesional))
         {
             //si es profesional 
-            $cantidad_programados = Turno::where('id_estado_turnos', 1)
+            $cantidad_programados = Cirugia::where('id_estado_cirugias', 1)
             -> where('fecha','>=', $fecha_mes->format('Y-m-d'))
             -> where('id_profesional', Auth::user()->id_profesional)
             ->count();
     
-            $cantidad_cancelados = Turno::where('id_estado_turnos', 2)
+            $cantidad_cancelados = Cirugia::where('id_estado_cirugias', 2)
             -> where('fecha','>=', $fecha_mes->format('Y-m-d'))
             -> where('id_profesional', Auth::user()->id_profesional)
             ->count();
     
-            $cantidad_realizados = Turno::where('id_estado_turnos', 3)
+            $cantidad_realizados = Cirugia::where('id_estado_cirugias', 3)
             -> where('fecha','>=', $fecha_mes->format('Y-m-d'))
             -> where('id_profesional', Auth::user()->id_profesional)
             ->count();
@@ -36,15 +36,15 @@ class HomeController extends Controller
         else
         {
 
-            $cantidad_programados = Turno::where('id_estado_turnos', 1)
+            $cantidad_programados = Cirugia::where('id_estado_cirugias', 1)
             -> where('fecha','>=', $fecha_mes->format('Y-m-d'))
             ->count();
     
-            $cantidad_cancelados = Turno::where('id_estado_turnos', 2)
+            $cantidad_cancelados = Cirugia::where('id_estado_cirugias', 2)
             -> where('fecha','>=', $fecha_mes->format('Y-m-d'))
             ->count();
     
-            $cantidad_realizados = Turno::where('id_estado_turnos', 3)
+            $cantidad_realizados = Cirugia::where('id_estado_cirugias', 3)
             -> where('fecha','>=', $fecha_mes->format('Y-m-d'))
             ->count();
         }
