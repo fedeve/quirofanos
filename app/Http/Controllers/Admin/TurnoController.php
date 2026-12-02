@@ -265,8 +265,12 @@ class TurnoController extends Controller
            
             // $turno->title = isset($turno->Paciente) ? $turno->Paciente->nombre : 'Turno ' . $turno->id;
            
-            $turno->title =  (isset($turno->Profesional) ? $turno->Profesional->nombre : 'Dr./Dra.' );
-            $duracion = $this->duracionTurno($turno);
+            $turno->title =   (isset($turno->Profesional) ? 'Dr. ' .$turno->Profesional->nombre : 'Dr./Dra.' );
+      
+           $practica = Practica::find($turno->id_practica); 
+            if ( $practica) {
+                $turno->title .= ' - ' . $practica->denominacion;
+            }   $duracion = $this->duracionTurno($turno);
             if ($duracion !== null) {
                 $turno->title .= ' - ' . $duracion;
             }
@@ -441,8 +445,14 @@ class TurnoController extends Controller
             $turno->start = $fecha->format('Y-m-d') .'T'.  $turno->hora_inicio . ':'.$turno->minuto_inicio . ':00';
             $turno->end = $fecha->format('Y-m-d') .'T'.  $turno->hora_fin . ':'.$turno->minuto_fin . ':00';
               
-            $turno->title = isset($turno->Paciente) ? $turno->Paciente->nombre : 'Turno ' . $turno->id;
-            $turno->title = $turno->title .  (isset($turno->Profesional) ? ' - ' .$turno->Profesional->nombre : '' );
+          //  $turno->title = isset($turno->Paciente) ? $turno->Paciente->nombre : 'Turno ' . $turno->id;
+           // $turno->title = $turno->title .  (isset($turno->Profesional) ? ' - ' .$turno->Profesional->nombre : '' );
+            $turno->title =   (isset($turno->Profesional) ? 'Dr. ' .$turno->Profesional->nombre : 'Dr./Dra.' );
+      
+           $practica = Practica::find($turno->id_practica); 
+            if ( $practica) {
+                $turno->title .= ' - ' . $practica->denominacion;
+            }
             $duracion = $this->duracionTurno($turno);
             if ($duracion !== null) {
                 $turno->title .= ' - ' . $duracion;
@@ -450,6 +460,7 @@ class TurnoController extends Controller
             if ($turno->EstadoTurno) {
                 $turno->title .= ' - ' . $turno->EstadoTurno->denominacion;
             }
+            
             $turno->backgroundColor = '#ffffff';
             $turno->borderColor = isset($turno->Institucion) ? $turno->Institucion->color : '#5589cdff';
             $turno->textColor = isset($turno->Institucion) ? $turno->Institucion->color : '#5589cdff';

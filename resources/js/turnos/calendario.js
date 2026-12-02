@@ -20,6 +20,7 @@ const calendar = new Calendar(calendarEl, {
                  
                  selectLongPressDelay: 100,
                  eventClassNames: ['my-event'],
+                 displayEventTime: false,
                  allDaySlot: false,
                  allDayText: 'Todo el día', 
                  navLinks: true, // can click day/week names to navigate views
