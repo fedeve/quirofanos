@@ -1,0 +1,17 @@
+{
+  "resources/js/app.js": {
+    "file": "assets/app.36f3a8b6.js",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/cirugias/calendario.js": {
+    "file": "assets/calendario.2329d83b.js",
+    "src": "resources/js/cirugias/calendario.js",
+    "isEntry": true
+  },
+  "resources/sass/app.scss": {
+    "file": "assets/app.924d1f18.css",
+    "src": "resources/sass/app.scss",
+    "isEntry": true
+  }
+}
