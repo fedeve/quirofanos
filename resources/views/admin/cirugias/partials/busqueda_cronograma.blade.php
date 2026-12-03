@@ -42,8 +42,8 @@
 
                 
                 <div class="col-md-6 form-group">
-                    <label for="id_institucion">Institución</label>
-                        {{ Form::select('id_institucion', $instituciones, $id_institucion,  ['id' => 'id_institucion','class' => 'form-control select2']) }}
+                    <label for="id_quirofano">Quirófano</label>
+                        {{ Form::select('id_quirofano', $quirofanos, $id_quirofano,  ['id' => 'id_quirofano','class' => 'form-control select2']) }}
                           
                     </div> 
 

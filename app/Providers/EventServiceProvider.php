@@ -98,8 +98,8 @@ class EventServiceProvider extends ServiceProvider
                 ],
 
                [
-                    'text'        => 'Boxes',
-                    'url'         => 'admin/instituciones',
+                    'text'        => 'Quirófanos',
+                    'url'         => 'admin/quirofanos',
                     'icon'        => 'fa fa-hospital',
 
                 ],

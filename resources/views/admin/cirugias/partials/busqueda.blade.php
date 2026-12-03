@@ -47,8 +47,8 @@
 
                 
                 <div class="col-md-6 form-group">
-                    <label for="id_institucion">Institución</label>
-                        {{ Form::select('id_institucion', $instituciones, $id_institucion,  ['id' => 'id_institucion','class' => 'form-control select2']) }}
+                    <label for="id_quirofano">Quirófano</label>
+                        {{ Form::select('id_quirofano', $quirofanos, $id_quirofano,  ['id' => 'id_quirofano','class' => 'form-control select2']) }}
                           
                     </div> 
 
@@ -69,7 +69,7 @@
 {{ Form::hidden('fec_hasta') }}
 {{ Form::hidden('id_estado_cirugias') }}
 {{ Form::hidden('id_profesional') }}
-{{ Form::hidden('id_institucion') }}
+{{ Form::hidden('id_quirofano') }}
 <div class="form-group pull-right col-sm-6" place-items= "center">
     <button type="submit" class="btn btn-success">Calendario</button>
 </div>

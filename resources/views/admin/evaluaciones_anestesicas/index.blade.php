@@ -23,7 +23,7 @@
                             <th>Paciente</th>
                             <th>DNI</th>
                             <th>Convenio</th>
-                            <th>Institucion</th>
+                            <th>Quirófano</th>
                             <th>Anestesiólogo</th>                             
                             <th>Acciones</th>
             </tr>
@@ -37,7 +37,7 @@
                             <td>{{$evaluacion->nombre_paciente}}</td>
                             <td>{{$evaluacion->dni_paciente}}</td>
                             <td>{{isset($evaluacion->Convenio) ? $evaluacion->Convenio->denominacion_amigable : ''}}</td>
-                            <td>{{isset($evaluacion->Institucion) ? $evaluacion->Institucion->nombre : ''}}</td>
+                            <td>{{isset($evaluacion->Quirofano) ? $evaluacion->Quirofano->nombre : ''}}</td>
                             <td>{{isset($evaluacion->Profesional) ? $evaluacion->Profesional->nombre : ''}}</td>
                             
                             <td>

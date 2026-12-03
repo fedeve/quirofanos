@@ -20,7 +20,7 @@ class Cirugia extends Model
      * @var array<int, string>
      */
     protected $fillable = ['id_paciente', 'id_profesional', 'fecha' , 'hora_inicio', 'hora_fin' , 
-    'id_estado_cirugias' ,'id_tipos_cirugia', 'id_institucion', 'observacion' , 'minuto_inicio', 'minuto_fin'
+    'id_estado_cirugias' ,'id_tipos_cirugia', 'id_quirofano', 'observacion' , 'minuto_inicio', 'minuto_fin'
     , 'preanestesico','autorizacion','id_profesional_afin','id_convenio'
 //calendar info
     ,'start','end', 'title','backgroundColor','borderColor','textColor', 'resourceIds'];
@@ -42,9 +42,9 @@ class Cirugia extends Model
         return $this->belongsTo('App\Models\ProfesionalAfin', 'id_profesional_afin');
     }
 
-    public function Institucion()
+    public function Quirofano()
     {
-        return $this->belongsTo('App\Models\Institucion', 'id_institucion');
+        return $this->belongsTo('App\Models\Quirofano', 'id_quirofano');
     }
 
     public function EstadoCirugia()
@@ -133,8 +133,8 @@ class Cirugia extends Model
     
         }
       
-        if (isset($request->id_institucion)){
-            $query= $query->where('id_institucion', '=' , $request->id_institucion); 
+        if (isset($request->id_quirofano)){
+            $query= $query->where('id_quirofano', '=' , $request->id_quirofano);
         }
 
 
@@ -165,8 +165,8 @@ class Cirugia extends Model
         }
       
 
-        if (isset($request->id_institucion)){
-            $query= $query->where('id_institucion', '=' , $request->id_institucion); 
+        if (isset($request->id_quirofano)){
+            $query= $query->where('id_quirofano', '=' , $request->id_quirofano);
         }
 
 

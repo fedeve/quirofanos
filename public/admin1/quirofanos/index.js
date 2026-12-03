@@ -12,7 +12,7 @@ $('#EliminarModal').on('show.bs.modal', function (event) {
 
 $(document).ready(function () {
     
-    $('#instituciones').DataTable({
+    $('#quirofanos').DataTable({
         "language": {
             "search":   "Buscar",
             "lengthMenu": "Mostrar _MENU_ registros por pagina",

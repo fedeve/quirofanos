@@ -35,7 +35,7 @@
                             <th>Anestesiólogo</th>
                             <th>Cirujano</th>
                             <th>Pre Anestésico</th>
-                            <th>Institución</th>
+                            <th>Quirófano</th>
                             <th>Fecha</th>
                             <th>Horario inicio</th>
                             <th>Horario fin</th>
@@ -66,7 +66,7 @@
                                 <td>{{ isset($cirugia->Profesional) ? $cirugia->Profesional->nombre : '' }}</td>
                                 <td>{{ isset($cirugia->ProfesionalAfin) ? $cirugia->ProfesionalAfin->nombre : '' }}</td>
                                 <td>{{ $cirugia->preanestesico }}</td>
-                                <td>{{ isset($cirugia->Institucion) ? $cirugia->Institucion->nombre : '' }}</td>
+                                <td>{{ isset($cirugia->Quirofano) ? $cirugia->Quirofano->nombre : '' }}</td>
                                 <td>{{ $cirugia->fecha }}</td>
                                 <td>{{ $cirugia->hora_inicio . ':' . $cirugia->minuto_inicio }}</td>
                                 <td>{{ $cirugia->hora_fin . ':' . $cirugia->minuto_fin }}</td>

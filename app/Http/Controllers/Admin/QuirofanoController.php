@@ -3,52 +3,52 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Institucion;
+use App\Models\Quirofano;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
 
-class InstitucionController extends Controller
+class QuirofanoController extends Controller
 {
     public function index()
     {
         //$this->insert_servicios();
-        $instituciones = Institucion::all();
+        $quirofanos = Quirofano::all();
 
-        return view('admin.instituciones.index', compact('instituciones'));
+        return view('admin.quirofanos.index', compact('quirofanos'));
     }
 
     public function create()
     {
-        return view('admin.instituciones.edit');
+        return view('admin.quirofanos.edit');
     }
 
     public function store(Request $request)
     {
 
         try {
-            $institucion = new Institucion($request->all());
+            $quirofano = new Quirofano($request->all());
 
-            $institucion->nombre = ucwords(strtolower($request->nombre));
-            $institucion->direccion = (ucfirst($request->direccion));
+            $quirofano->nombre = ucwords(strtolower($request->nombre));
+            $quirofano->direccion = (ucfirst($request->direccion));
             $cadenas =  explode(". ", $request->observacion);
-            $institucion->observacion = null; //pongo la observacion en null para evitar repeticiones
+            $quirofano->observacion = null; //pongo la observacion en null para evitar repeticiones
             foreach ($cadenas as $cadena) {
-                if ($institucion->observacion != null) //si ya tiene algun valor agrrego . espacio nueva oracion
+                if ($quirofano->observacion != null) //si ya tiene algun valor agrrego . espacio nueva oracion
                 {
-                    $institucion->observacion = $institucion->observacion . '. ' . ucfirst($cadena);
+                    $quirofano->observacion = $quirofano->observacion . '. ' . ucfirst($cadena);
                 } else { //si no tiene ningun valor solo nueva oracion (es la primer oracion)
-                    $institucion->observacion = ucfirst($cadena);
+                    $quirofano->observacion = ucfirst($cadena);
                 }
             }
 
 
-            $institucion->save();
+            $quirofano->save();
 
             session()->flash('alert-success', trans('message.successaction'));
-            return redirect()->route('admin.instituciones.index');
+            return redirect()->route('admin.quirofanos.index');
         } catch (QueryException  $ex) {
             session()->flash('alert-danger', $ex->getMessage());
-            return redirect()->route('admin.instituciones.index');
+            return redirect()->route('admin.quirofanos.index');
         }
     }
 
@@ -68,9 +68,9 @@ class InstitucionController extends Controller
      */
     public function edit($id)
     {
-        $institucion = Institucion::findOrFail($id);
+        $quirofano = Quirofano::findOrFail($id);
 
-        return view('admin.instituciones.edit', compact('institucion'));
+        return view('admin.quirofanos.edit', compact('quirofano'));
     }
 
     /**
@@ -83,36 +83,36 @@ class InstitucionController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            $institucion = Institucion::findOrFail($id);
+            $quirofano = Quirofano::findOrFail($id);
 
 
-            $institucion->nombre = ucwords(strtolower($request->nombre));
-            $institucion->telefono = $request->telefono;
-            $institucion->cuit = $request->cuit;
-            $institucion->color = $request->color; 
-            $institucion->mail = $request->mail;
+            $quirofano->nombre = ucwords(strtolower($request->nombre));
+            $quirofano->telefono = $request->telefono;
+            $quirofano->cuit = $request->cuit;
+            $quirofano->color = $request->color; 
+            $quirofano->mail = $request->mail;
 
-            $institucion->direccion = (ucfirst($request->direccion));
+            $quirofano->direccion = (ucfirst($request->direccion));
             $cadenas =  explode(". ", $request->observacion);
-            $institucion->observacion = null; //pongo la observacion en null para evitar repeticiones
+            $quirofano->observacion = null; //pongo la observacion en null para evitar repeticiones
             foreach ($cadenas as $cadena) {
-                if ($institucion->observacion != null) //si ya tiene algun valor agrrego . espacio nueva oracion
+                if ($quirofano->observacion != null) //si ya tiene algun valor agrrego . espacio nueva oracion
                 {
-                    $institucion->observacion = $institucion->observacion . '. ' . ucfirst($cadena);
+                    $quirofano->observacion = $quirofano->observacion . '. ' . ucfirst($cadena);
                 } else { //si no tiene ningun valor solo nueva oracion (es la primer oracion)
-                    $institucion->observacion = ucfirst($cadena);
+                    $quirofano->observacion = ucfirst($cadena);
                 }
             }
 
 
-            $institucion->save();
+            $quirofano->save();
  
             session()->flash('alert-success', trans('message.successaction'));
-            return redirect()->route('admin.instituciones.index');
+            return redirect()->route('admin.quirofanos.index');
         } catch (QueryException  $ex) {
 
             session()->flash('alert-danger', $ex->getMessage());
-            return redirect()->route('admin.instituciones.index');
+            return redirect()->route('admin.quirofanos.index');
         }
     }
 
@@ -126,13 +126,13 @@ class InstitucionController extends Controller
     {
         try {
 
-            Institucion::destroy($id);
+            Quirofano::destroy($id);
 
             session()->flash('alert-success', trans('message.successaction'));
-            return redirect()->route('admin.instituciones.index');
+            return redirect()->route('admin.quirofanos.index');
         } catch (QueryException  $ex) {
             session()->flash('alert-danger', $ex->getMessage());
-            return redirect()->route('admin.instituciones.index');
+            return redirect()->route('admin.quirofanos.index');
         }
     }
 }

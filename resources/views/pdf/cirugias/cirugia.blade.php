@@ -30,7 +30,7 @@
     <table>
         <tr><th>Paciente</th><td>{{ optional($cirugia->Paciente)->nombre ?? '—' }}</td><th>Teléfono</th><td>{{ optional($cirugia->Paciente)->telefono ?? '—' }}</td></tr>
         <tr><th>Anestesiólogo</th><td>{{ optional($cirugia->Profesional)->nombre ?? '—' }}{{ optional($cirugia->Profesional)->matricula ? ' (Matrícula: ' . $cirugia->Profesional->matricula . ')' : '' }}</td><th>Cirujano</th><td>{{ optional($cirugia->ProfesionalAfin)->nombre ?? '—' }}{{ optional($cirugia->ProfesionalAfin)->matricula ? ' (Matrícula: ' . $cirugia->ProfesionalAfin->matricula . ')' : '' }}</td></tr>
-        <tr><th>Institución</th><td>{{ optional($cirugia->Institucion)->nombre ?? '—' }}</td><th>Convenio</th><td>{{ optional($cirugia->Convenio)->denominacion_amigable ?? optional($cirugia->Convenio)->denominacion ?? '—' }}</td></tr>
+        <tr><th>Quirófano</th><td>{{ optional($cirugia->Quirofano)->nombre ?? '—' }}</td><th>Convenio</th><td>{{ optional($cirugia->Convenio)->denominacion_amigable ?? optional($cirugia->Convenio)->denominacion ?? '—' }}</td></tr>
         <tr><th>Fecha</th><td>{{ $cirugia->fecha ?? '—' }}</td><th>Horario</th><td>{{ $horarioInicio }} a {{ $horarioFin }}</td></tr>
         <tr><th>Tipo de cirugía</th><td>{{ optional($cirugia->TipoCirugia)->denominacion ?? '—' }}</td><th>Práctica</th><td>{{ optional($cirugia->Practica)->denominacion ?? '—' }}</td></tr>
         <tr><th>Estado</th><td>{{ optional($cirugia->EstadoCirugia)->denominacion ?? '—' }}</td><th>Pre anestésico</th><td>{{ $cirugia->preanestesico ?? '—' }}</td></tr>

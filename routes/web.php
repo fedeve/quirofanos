@@ -51,7 +51,7 @@ Route::resource('admin/profesionales', App\Http\Controllers\Admin\ProfesionalCon
 
 Route::resource('admin/profesionales_afines', App\Http\Controllers\Admin\ProfesionalAfinController::class)->names('admin.profesionales_afines')->middleware('auth');
 Route::resource('admin/especialidades', App\Http\Controllers\Admin\EspecialidadController::class)->names('admin.especialidades')->middleware('auth');
-Route::resource('admin/instituciones', App\Http\Controllers\Admin\InstitucionController::class)->names('admin.instituciones')->middleware('auth');
+Route::resource('admin/quirofanos', App\Http\Controllers\Admin\QuirofanoController::class)->names('admin.quirofanos')->middleware('auth');
 Route::resource('admin/convenios', App\Http\Controllers\Admin\ConvenioController::class)->names('admin.convenios')->middleware('auth');
 Route::resource('admin/tipos_convenio', App\Http\Controllers\Admin\TipoConvenioController::class)->except(['show'])->names('admin.tipos_convenio')->middleware('auth');
 Route::resource('admin/medicamentos', App\Http\Controllers\Admin\MedicamentoController::class)->except(['show'])->names('admin.medicamentos')->middleware('auth');

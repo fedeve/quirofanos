@@ -1,10 +1,10 @@
 @extends('adminlte::page')
 
-@section('title', 'Nueva Institución')
+@section('title', 'Nuevo quirófano')
 
 
 @section('content_header')
-    <h1>Nueva Institución</h1>
+    <h1>Nuevo quirófano</h1>
 @stop
 
 @section('content')
@@ -18,13 +18,13 @@
                     <!-- /.box-header -->
                     <div class="box-body">
 
-                        @if (isset($institucion))
-                            {{ Form::model($institucion, ['route' => ['admin.instituciones.update', $institucion->id], 'method' => 'PUT', 'role' => 'form', 'data-toggle' => 'validator']) }}
+                        @if (isset($quirofano))
+                            {{ Form::model($quirofano, ['route' => ['admin.quirofanos.update', $quirofano->id], 'method' => 'PUT', 'role' => 'form', 'data-toggle' => 'validator']) }}
                         @else
-                            {{ Form::open(['route' => 'admin.instituciones.store', 'method' => 'POST', 'role' => 'form', 'data-toggle' => 'validator']) }}
+                            {{ Form::open(['route' => 'admin.quirofanos.store', 'method' => 'POST', 'role' => 'form', 'data-toggle' => 'validator']) }}
                         @endif
 
-                        @if (isset($institucion->id))
+                        @if (isset($quirofano->id))
                             <div class="row  col-md-12">
                                 <div class="form-group col-md-6">
                                     <label for="id">Id</label>
@@ -42,7 +42,7 @@
                             <label for="color">Color</label>
                             <div class="input-group">
                                 <input id="color" name="color" type="color" value=
-                                {{ isset($institucion->color) ? $institucion->color : "#ff0000" }} />
+                                {{ isset($quirofano->color) ? $quirofano->color : "#ff0000" }} />
                             </div>
                         </div>
                                
@@ -78,13 +78,13 @@
                         <div class="row  col-md-12">
                         <div class="col-md-12  form-group has-feedback">
                                 <label for="observacion">Observaciones </label>
-                                <textarea class="form-control" name="observacion" id="observacion" rows="3">{{ isset($institucion) ? $institucion->observacion : '' }}</textarea>
+                                <textarea class="form-control" name="observacion" id="observacion" rows="3">{{ isset($quirofano) ? $quirofano->observacion : '' }}</textarea>
                                 <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
                             </div>
                             </div>
                         <div class="box-footer col-md-6 form-group pull-right ">
                             <a type="button" class="btn btn-outline-danger"
-                                href="{{ route('admin.instituciones.index') }}">{{ trans('message.close') }}</a>
+                                href="{{ route('admin.quirofanos.index') }}">{{ trans('message.close') }}</a>
                             <button type="submit" class="btn btn-outline-primary">{{ trans('message.save') }}</button>
                         </div>
                         {{ Form::close() }}

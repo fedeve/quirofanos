@@ -19,7 +19,7 @@ class EvaluacionAnestesica extends Model
      *   "id_profesional" => "2"
      
      */
-     protected $fillable = ['id_profesional', 'id_convenio', 'id_institucion',   'fecha_consulta','id_cirugia','id_paciente',
+     protected $fillable = ['id_profesional', 'id_convenio', 'id_quirofano',   'fecha_consulta','id_cirugia','id_paciente',
      'dni_paciente', 'nombre_paciente', 'numero_afiliado',  'edad_paciente', 'peso_paciente', 'talla_paciente'
     ,'observacion', 
      //cardiovascular
@@ -109,9 +109,9 @@ class EvaluacionAnestesica extends Model
         return $this->belongsTo('App\Models\Paciente' ,'id_paciente');
     }
 
-    public function Institucion()
+    public function Quirofano()
     {
-        return $this->belongsTo('App\Models\Institucion', 'id_institucion');
+        return $this->belongsTo('App\Models\Quirofano', 'id_quirofano');
     }
     public function Convenio()
     {

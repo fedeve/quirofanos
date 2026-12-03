@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\EstadoCirugia;
 use App\Models\Cirugia;
 use App\Models\Paciente;
-use App\Models\Institucion;
+use App\Models\Quirofano;
 use App\Models\Convenio;
 use App\Models\Profesional;
 use App\Models\TipoCirugia;
@@ -72,13 +72,13 @@ class CirugiaController extends Controller
         }
 
 
-        $instituciones = Institucion::orderBy('nombre')->pluck('nombre', 'id')->all();
-        $instituciones = array('' => trans('message.select')) + $instituciones;
+        $quirofanos = Quirofano::orderBy('nombre')->pluck('nombre', 'id')->all();
+        $quirofanos = array('' => trans('message.select')) + $quirofanos;
 
-        if (isset($request->id_institucion)) {
-            $id_institucion = $request->id_institucion;
+        if (isset($request->id_quirofano)) {
+            $id_quirofano = $request->id_quirofano;
         } else {
-            $id_institucion = null;
+            $id_quirofano = null;
         }
 
         return view('admin.cirugias.index', compact(
@@ -91,8 +91,8 @@ class CirugiaController extends Controller
             'id_tipos_cirugia',
             'profesionales',
             'id_profesional',
-            'instituciones',
-            'id_institucion'
+            'quirofanos',
+            'id_quirofano'
         ));
     }
 
@@ -102,7 +102,7 @@ class CirugiaController extends Controller
             'Paciente',
             'Profesional',
             'ProfesionalAfin',
-            'Institucion',
+            'Quirofano',
             'EstadoCirugia',
             'TipoCirugia',
             'Practica',
@@ -156,8 +156,8 @@ class CirugiaController extends Controller
         $convenios = Convenio::orderBy('denominacion_amigable')->pluck('denominacion_amigable', 'id')->all();
         $convenios = array('' => trans('message.select')) + $convenios; 
 
-        $instituciones = Institucion::orderBy('nombre')->pluck('nombre', 'id')->all();
-        $instituciones = array('' => trans('message.select')) + $instituciones;
+        $quirofanos = Quirofano::orderBy('nombre')->pluck('nombre', 'id')->all();
+        $quirofanos = array('' => trans('message.select')) + $quirofanos;
 
         $tipos_cirugia = TipoCirugia::orderBy('denominacion')->pluck('denominacion', 'id')->all();
         $tipos_cirugia = array('' => trans('message.select')) + $tipos_cirugia;
@@ -175,7 +175,7 @@ class CirugiaController extends Controller
             'pacientes','convenios','medicamentos_disponibles','insumos_disponibles',
             'profesionales',
             'profesionales_afines',
-            'instituciones',
+            'quirofanos',
             'tipos_cirugia',
             'practicas',
             'horas',
@@ -224,8 +224,8 @@ class CirugiaController extends Controller
         $profesionales_afines = ProfesionalAfin::orderBy('nombre')->pluck('nombre', 'id')->all();
         $profesionales_afines = array('' => trans('message.select')) + $profesionales_afines;
 
-        $instituciones = Institucion::orderBy('nombre')->pluck('nombre', 'id')->all();
-        $instituciones = array('' => trans('message.select')) + $instituciones;
+        $quirofanos = Quirofano::orderBy('nombre')->pluck('nombre', 'id')->all();
+        $quirofanos = array('' => trans('message.select')) + $quirofanos;
 
         $tipos_cirugia = TipoCirugia::orderBy('denominacion')->pluck('denominacion', 'id')->all();
         $tipos_cirugia = array('' => trans('message.select')) + $tipos_cirugia;
@@ -246,7 +246,7 @@ class CirugiaController extends Controller
             'pacientes','convenios','medicamentos_disponibles','insumos_disponibles',
             'profesionales',
             'profesionales_afines',
-            'instituciones',
+            'quirofanos',
             'tipos_cirugia',
             'practicas',
             'horas',
@@ -330,8 +330,8 @@ class CirugiaController extends Controller
             }
             $cirugia->title .= ' - Autorizado: ' . $cirugia->autorizacion;
             $cirugia->backgroundColor = '#ffffff';
-            $cirugia->borderColor = isset($cirugia->Institucion) ? $cirugia->Institucion->color : '#5589cdff';
-            $cirugia->textColor = isset($cirugia->Institucion) ? $cirugia->Institucion->color : '#5589cdff';
+            $cirugia->borderColor = isset($cirugia->Quirofano) ? $cirugia->Quirofano->color : '#5589cdff';
+            $cirugia->textColor = isset($cirugia->Quirofano) ? $cirugia->Quirofano->color : '#5589cdff';
       
 
             $cirugia->save();
@@ -420,8 +420,8 @@ class CirugiaController extends Controller
         $profesionales_afines = array('' => trans('message.select')) + $profesionales_afines;
 
 
-        $instituciones = Institucion::orderBy('nombre')->pluck('nombre', 'id')->all();
-        $instituciones = array('' => trans('message.select')) + $instituciones;
+        $quirofanos = Quirofano::orderBy('nombre')->pluck('nombre', 'id')->all();
+        $quirofanos = array('' => trans('message.select')) + $quirofanos;
 
         $estado_cirugias = EstadoCirugia::orderBy('denominacion')->pluck('denominacion', 'id')->all();
         $estado_cirugias = array('' => trans('message.select')) + $estado_cirugias;
@@ -442,7 +442,7 @@ class CirugiaController extends Controller
             'pacientes',
             'profesionales',
             'profesionales_afines',
-            'instituciones',
+            'quirofanos',
             'estado_cirugias',
             'tipos_cirugia',
             'practicas',
@@ -517,7 +517,7 @@ class CirugiaController extends Controller
             $cirugia->minuto_inicio = $request->minuto_inicio;
             $cirugia->minuto_fin = $request->minuto_fin;
 
-            $cirugia->id_institucion = $request->id_institucion;
+            $cirugia->id_quirofano = $request->id_quirofano;
             $cirugia->id_convenio = $request->id_convenio;
             $cirugia->id_tipos_cirugia = $request->id_tipos_cirugia;
             $cirugia->preanestesico = $request->preanestesico;
@@ -560,8 +560,8 @@ class CirugiaController extends Controller
             $cirugia->title .= ' - Autorizado: ' . $cirugia->autorizacion;
             
             $cirugia->backgroundColor = '#ffffff';
-            $cirugia->borderColor = isset($cirugia->Institucion) ? $cirugia->Institucion->color : '#5589cdff';
-            $cirugia->textColor = isset($cirugia->Institucion) ? $cirugia->Institucion->color : '#5589cdff';
+            $cirugia->borderColor = isset($cirugia->Quirofano) ? $cirugia->Quirofano->color : '#5589cdff';
+            $cirugia->textColor = isset($cirugia->Quirofano) ? $cirugia->Quirofano->color : '#5589cdff';
       
             $cirugia->save();
             $this->syncInventario(
@@ -752,8 +752,8 @@ class CirugiaController extends Controller
         $profesionales_afines = array('' => trans('message.select')) + $profesionales_afines;
 
 
-        $instituciones = Institucion::orderBy('nombre')->pluck('nombre', 'id')->all();
-        $instituciones = array('' => trans('message.select')) + $instituciones;
+        $quirofanos = Quirofano::orderBy('nombre')->pluck('nombre', 'id')->all();
+        $quirofanos = array('' => trans('message.select')) + $quirofanos;
 
         $estado_cirugias = EstadoCirugia::orderBy('denominacion')->pluck('denominacion', 'id')->all();
         $estado_cirugias = array('' => trans('message.select')) + $estado_cirugias;
@@ -775,7 +775,7 @@ class CirugiaController extends Controller
             'practicas',
             'profesionales',
             'profesionales_afines',
-            'instituciones',
+            'quirofanos',
             'horas',
             'minutos',
             'estado_cirugias',
@@ -895,13 +895,13 @@ class CirugiaController extends Controller
         }
 
 
-        $instituciones = Institucion::orderBy('nombre')->pluck('nombre', 'id')->all();
-        $instituciones = array('' => trans('message.select')) + $instituciones;
+        $quirofanos = Quirofano::orderBy('nombre')->pluck('nombre', 'id')->all();
+        $quirofanos = array('' => trans('message.select')) + $quirofanos;
 
-        if (isset($request->id_institucion)) {
-            $id_institucion = $request->id_institucion;
+        if (isset($request->id_quirofano)) {
+            $id_quirofano = $request->id_quirofano;
         } else {
-            $id_institucion = null;
+            $id_quirofano = null;
         }
 
         $tipos_cirugia = TipoCirugia::orderBy('denominacion')->get();
@@ -920,8 +920,8 @@ class CirugiaController extends Controller
             'id_estado_cirugias',
             'profesionales',
             'id_profesional',
-            'instituciones',
-            'id_institucion',
+            'quirofanos',
+            'id_quirofano',
             'tipos_cirugia',
             'horas',
             'minutos'
@@ -1163,13 +1163,13 @@ class CirugiaController extends Controller
         }
 
 
-        $instituciones = Institucion::orderBy('nombre')->pluck('nombre', 'id')->all();
-        $instituciones = array('' => trans('message.select')) + $instituciones;
+        $quirofanos = Quirofano::orderBy('nombre')->pluck('nombre', 'id')->all();
+        $quirofanos = array('' => trans('message.select')) + $quirofanos;
 
-        if (isset($request->id_institucion)) {
-            $id_institucion = $request->id_institucion;
+        if (isset($request->id_quirofano)) {
+            $id_quirofano = $request->id_quirofano;
         } else {
-            $id_institucion = null;
+            $id_quirofano = null;
         }
 
         $tipos_cirugia = TipoCirugia::orderBy('denominacion')->get();
@@ -1189,8 +1189,8 @@ class CirugiaController extends Controller
             'id_estado_cirugias',
             'profesionales',
             'id_profesional',
-            'instituciones',
-            'id_institucion',
+            'quirofanos',
+            'id_quirofano',
             'tipos_cirugia',
             'horas',
             'minutos'
@@ -1199,8 +1199,8 @@ class CirugiaController extends Controller
 
      public function calendario()
     { 
-        $instituciones = Institucion::orderBy('nombre') ->get();
-        return view('admin.cirugias.calendario', compact('instituciones'));
+        $quirofanos = Quirofano::orderBy('nombre') ->get();
+        return view('admin.cirugias.calendario', compact('quirofanos'));
     }
 
      public function fullcalendar(Request $request)
@@ -1208,7 +1208,7 @@ class CirugiaController extends Controller
         $evento = Cirugia::all();
         foreach($evento as $cirugia)
         {          
-            $cirugia->resourceId  =   $cirugia->id_institucion ;
+            $cirugia->resourceId  =   $cirugia->id_quirofano ;
         }
 
      
@@ -1257,7 +1257,7 @@ class CirugiaController extends Controller
 
      public function resourcescalendar(Request $request)
     {
-        $resources = Institucion::all();
+        $resources = Quirofano::all();
      foreach($resources as $resource)
         {          
             $resource->title =$resource->nombre;
@@ -1268,8 +1268,8 @@ class CirugiaController extends Controller
             $cirugia->title = isset($cirugia->Paciente) ? $cirugia->Paciente->nombre : 'Cirugía ' . $cirugia->id;
             $cirugia->title = $cirugia->title .  (isset($cirugia->Profesional) ? ' - ' .$cirugia->Profesional->nombre : '' );
             $cirugia->backgroundColor = '#ffffff';
-            $cirugia->borderColor = isset($cirugia->Institucion) ? $cirugia->Institucion->color : '#5589cdff';
-            $cirugia->textColor = isset($cirugia->Institucion) ? $cirugia->Institucion->color : '#5589cdff';
+            $cirugia->borderColor = isset($cirugia->Quirofano) ? $cirugia->Quirofano->color : '#5589cdff';
+            $cirugia->textColor = isset($cirugia->Quirofano) ? $cirugia->Quirofano->color : '#5589cdff';
        */ } 
 
      
@@ -1289,8 +1289,8 @@ class CirugiaController extends Controller
             $cirugia->title = isset($cirugia->Paciente) ? $cirugia->Paciente->nombre : 'Cirugía ' . $cirugia->id;
             $cirugia->title = $cirugia->title .  (isset($cirugia->Profesional) ? ' - ' .$cirugia->Profesional->nombre : '' );
             $cirugia->backgroundColor = '#ffffff';
-            $cirugia->borderColor = isset($cirugia->Institucion) ? $cirugia->Institucion->color : '#5589cdff';
-            $cirugia->textColor = isset($cirugia->Institucion) ? $cirugia->Institucion->color : '#5589cdff';
+            $cirugia->borderColor = isset($cirugia->Quirofano) ? $cirugia->Quirofano->color : '#5589cdff';
+            $cirugia->textColor = isset($cirugia->Quirofano) ? $cirugia->Quirofano->color : '#5589cdff';
               $cirugia->save();
         }
 return redirect()->back();

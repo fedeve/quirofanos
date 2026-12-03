@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Models\Institucion;
+use App\Models\Quirofano;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class InstitucionesSeeder extends Seeder
+class QuirofanosSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -16,8 +16,8 @@ class InstitucionesSeeder extends Seeder
     public function run()
     { 
         
-        Institucion::create([
-            'nombre' => 'Instituto Médico Los Arroyos'
+        Quirofano::create([
+            'nombre' => 'Quirófano Principal'
         ]);
        
     }

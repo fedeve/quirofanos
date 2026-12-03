@@ -32,7 +32,7 @@
     {{ Form::hidden('fec_hasta') }}
     {{ Form::hidden('id_estado_cirugias') }}
     {{ Form::hidden('id_profesional') }}
-    {{ Form::hidden('id_institucion') }}
+    {{ Form::hidden('id_quirofano') }}
 
 </div>
 

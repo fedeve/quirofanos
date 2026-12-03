@@ -4,10 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Practica;
-use App\Models\Institucion;
+use App\Models\Quirofano;
 use App\Models\Profesional;
 use App\Models\EvaluacionAnestesica;
-use App\Models\Localidad;
 use App\Models\Convenio;
 use App\Models\Cirugia;
 use Carbon\Carbon;
@@ -32,7 +31,7 @@ class EvaluacionAnestesicaController extends Controller
     {
 
         $url_busqueda = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
-        $id_institucion = Institucion::orderBy('nombre')->pluck('nombre', 'id');
+        $id_quirofano = Quirofano::orderBy('nombre')->pluck('nombre', 'id');
 
         if (!Auth::user()->id_profesional) {
             $id_profesional = Profesional::orderBy('nombre')->pluck('nombre', 'id')->all();
@@ -43,8 +42,6 @@ class EvaluacionAnestesicaController extends Controller
 
         $id_convenio = Convenio::orderBy('denominacion')->get()->pluck('denominacion_y_denominacion_amigable', 'id');
 
-        $localidad_institucion = Localidad::orderBy('id')->pluck('denominacion', 'id');
-
         $id_practica = Practica::orderBy('codigo')->get()->pluck('denominacion_y_codigo_y_nivel', 'id');
         $archivos_laboratorios = [];
         $archivos_otros = [];
@@ -53,10 +50,9 @@ class EvaluacionAnestesicaController extends Controller
 
 
         return view('admin.evaluaciones_anestesicas.edit', compact(
-            'localidad_institucion',
             'id_profesional',
             'id_practica',
-            'id_institucion',
+            'id_quirofano',
             'id_convenio',
             'archivos_laboratorios',
             'archivos_otros',
@@ -82,25 +78,24 @@ class EvaluacionAnestesicaController extends Controller
             $search = str_replace('/', '', $search);
             $search = str_replace(' ', '', $search);
 
-            if ($request->denominacion_establecimeinto != '') {
-                $institucion = Institucion::where('denominacion', $request->denominacion_establecimeinto)->first();
-                if (!isset($institucion)) {
-                    $institucion = new Institucion();
-                    $institucion->denominacion = $request->denominacion_establecimeinto;
-                    $institucion->localidad = $request->localidad_institucion;
+            if ($request->nombre_quirofano != '') {
+                $quirofano = Quirofano::where('nombre', $request->nombre_quirofano)->first();
+                if (!isset($quirofano)) {
+                    $quirofano = new Quirofano();
+                    $quirofano->nombre = $request->nombre_quirofano;
 
-                    $institucion->save();
+                    $quirofano->save();
                 }
             } else {
-                if ($request->id_institucion != '') {
-                    $institucion = Institucion::find($request->id_institucion);
+                if ($request->id_quirofano != '') {
+                    $quirofano = Quirofano::find($request->id_quirofano);
                 }
             }
 
             $evaluacion = new EvaluacionAnestesica($request->all());
 
             $evaluacion->numero_afiliado = $search;
-            $evaluacion->id_institucion = isset($institucion) ? $institucion->id : null; //si no anda va 0
+            $evaluacion->id_quirofano = isset($quirofano) ? $quirofano->id : null; //si no anda va 0
 
 
             //nuevos check agosto copiar en update y store evaluacion
@@ -515,7 +510,7 @@ class EvaluacionAnestesicaController extends Controller
     public function edit(Request $request, $id)
     {
         $url_busqueda = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
-        $id_institucion = Institucion::orderBy('nombre')->pluck('nombre', 'id');
+        $id_quirofano = Quirofano::orderBy('nombre')->pluck('nombre', 'id');
 
         if (!Auth::user()->id_profesional) {
             $id_profesional = Profesional::orderBy('nombre')->pluck('nombre', 'id')->all();
@@ -526,7 +521,6 @@ class EvaluacionAnestesicaController extends Controller
 
         $id_convenio = Convenio::orderBy('denominacion')->get()->pluck('denominacion_y_denominacion_amigable', 'id');
         // $id_convenio = array('' => trans('message.select')) + $id_convenio;
-        $localidad_institucion = Localidad::orderBy('id')->pluck('denominacion', 'id');
         $evaluacion = EvaluacionAnestesica::find($id);
 
         $id_practica = Practica::orderBy('codigo')->get()->pluck('denominacion_y_codigo_y_nivel', 'id');
@@ -548,10 +542,9 @@ class EvaluacionAnestesicaController extends Controller
             'puede_eliminar',
             'puede_modificar',
             'id_practica',
-            'id_institucion',
+            'id_quirofano',
             'id_convenio',
             'id_profesional',
-            'localidad_institucion',
             'url_busqueda'
         ));
     }
@@ -563,7 +556,7 @@ class EvaluacionAnestesicaController extends Controller
         $evaluacion = new EvaluacionAnestesica();
         $evaluacion->id_cirugia = $cirugia->id;
         $evaluacion->id_profesional = $cirugia->id_profesional;
-        $evaluacion->id_institucion = $cirugia->id_institucion;
+        $evaluacion->id_quirofano = $cirugia->id_quirofano;
         $evaluacion->id_convenio = $cirugia->id_convenio;
         $evaluacion->fecha_consulta = $cirugia->fecha;
         if (isset($cirugia->Paciente)) {
@@ -591,9 +584,9 @@ class EvaluacionAnestesicaController extends Controller
             $id_profesional = Profesional::where('id', '=', Auth::user()->id_profesional)->get()->pluck('nombre', 'id');
         }
 
-        $id_institucion = Institucion::orderBy('nombre')->pluck('nombre', 'id');
+        $id_quirofano = Quirofano::orderBy('nombre')->pluck('nombre', 'id');
         $id_convenio = Convenio::orderBy('denominacion')->get()->pluck('denominacion_y_denominacion_amigable', 'id');
-        $localidad_institucion = Localidad::orderBy('id')->pluck('denominacion', 'id');
+
 
 
         $id_practica = Practica::orderBy('codigo')->get()->pluck('denominacion_y_codigo_y_nivel', 'id');
@@ -615,10 +608,9 @@ class EvaluacionAnestesicaController extends Controller
             'puede_eliminar',
             'puede_modificar',
             'id_practica',
-            'id_institucion',
+            'id_quirofano',
             'id_convenio',
             'id_profesional',
-            'localidad_institucion',
             'url_busqueda'
         ));
     }
@@ -631,24 +623,23 @@ class EvaluacionAnestesicaController extends Controller
             $search = str_replace('/', '', $search);
             $search = str_replace(' ', '', $search);
 
-            if ($request->denominacion_establecimeinto != '') {
-                $institucion = Institucion::where('denominacion', $request->denominacion_establecimeinto)->first();
-                if (!isset($institucion)) {
-                    $institucion = new Institucion();
-                    $institucion->denominacion = $request->denominacion_establecimeinto;
-                    $institucion->localidad = $request->localidad_institucion;
-                    $institucion->save();
+            if ($request->nombre_quirofano != '') {
+                $quirofano = Quirofano::where('nombre', $request->nombre_quirofano)->first();
+                if (!isset($quirofano)) {
+                    $quirofano = new Quirofano();
+                    $quirofano->nombre = $request->nombre_quirofano;
+                    $quirofano->save();
                 }
             } else {
-                if ($request->id_institucion != '') {
-                    $institucion = Institucion::find($request->id_institucion);
+                if ($request->id_quirofano != '') {
+                    $quirofano = Quirofano::find($request->id_quirofano);
                 }
             }
 
             $evaluacion = EvaluacionAnestesica::find($id);
 
             $evaluacion->numero_afiliado = $search;
-            $evaluacion->id_institucion = isset($institucion) ? $institucion->id : null; //si no anda va 0
+            $evaluacion->id_quirofano = isset($quirofano) ? $quirofano->id : null; //si no anda va 0
 
             $evaluacion->id_profesional = $request->id_profesional;
             $evaluacion->id_convenio = $request->id_convenio;

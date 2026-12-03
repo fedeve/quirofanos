@@ -102,28 +102,24 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-lg-6 col-md-6  form-group institucion_select">
-                                <a class="btn btn-md btn-primary btn-add-institucion" title="Agregar Institucion"
+                            <div class="col-lg-6 col-md-6  form-group quirofano_select">
+                                <a class="btn btn-md btn-primary btn-add-quirofano" title="Agregar quirófano"
                                     role="button"> <i class="fa fa-plus"></i></a>
-                                <label for="id_institucion">Institucion</label>
-                                {{ Form::select('id_institucion', $id_institucion, isset($evaluacion->id_institucion) ? $evaluacion->id_institucion : null, ['id' => 'id_institucion', 'class' => ' form-control select2']) }}
+                                <label for="id_quirofano">Quirófano</label>
+                                {{ Form::select('id_quirofano', $id_quirofano, isset($evaluacion->id_quirofano) ? $evaluacion->id_quirofano : null, ['id' => 'id_quirofano', 'class' => ' form-control select2']) }}
                             </div>
                         </div>
 
-                        <div class="row institucion_section">
+                        <div class="row quirofano_section">
                             <h5 class="box-title">
-                                <a class="btn btn-md btn-warning btn-delete-institucion" title="Seleccionar Institucion"
+                                <a class="btn btn-md btn-warning btn-delete-quirofano" title="Seleccionar quirófano"
                                     role="button">
-                                    <i class="fa fa-minus"></i> Nueva Institucion</a>
+                                    <i class="fa fa-minus"></i> Nuevo quirófano</a>
                             </h5>
 
                             <div class="col-lg-6 col-md-6 col-xs-6 form-group">
-                                <label for="denominacion_establecimeinto">Denominacion</label>
-                                {{ Form::text('denominacion_establecimeinto', null, ['id' => 'denominacion_establecimeinto', 'class' => 'form-control', 'placeholder' => 'Denominacion del Institucion']) }}
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 form-group">
-                                <label for="localidad_institucion">Localidad</label>
-                                {{ Form::select('localidad_institucion', $localidad_institucion, isset($evaluacion->localidad_institucion) ? $evaluacion->localidad_institucion : null, ['id' => 'localidad_institucion', 'class' => ' form-control select2']) }}
+                                <label for="nombre_quirofano">Nombre</label>
+                                {{ Form::text('nombre_quirofano', null, ['id' => 'nombre_quirofano', 'class' => 'form-control', 'placeholder' => 'Nombre del quirófano']) }}
                             </div>
                         </div>
 

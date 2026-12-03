@@ -28,11 +28,11 @@
                              </div>
                          </div>
                          <div class="list-group" style="padding: 1em">
-                             @foreach ($instituciones as $institucion)
+                             @foreach ($quirofanos as $quirofano)
                                  <div class="list-group-item"
-                                     style="border-radius:50px; border-color:{{ $institucion->color }}; text-align:center; 
+                                     style="border-radius:50px; border-color:{{ $quirofano->color }}; text-align:center;
                                             text-transform:uppercase; font-weight: bolder; font-size:12px; border-width:6px; padding: 2px;">
-                                     {{ $institucion->nombre }}
+                                     {{ $quirofano->nombre }}
                                  </div>
                              @endforeach
                          </div>

@@ -9,11 +9,11 @@
             </div>
             <div class="modal-body">
                 <div class="row col-sm-12">
-                    <div class="col-sm-9" style="text-align: right">@if (isset($institucion))  
-                        <form method="post" action="{{ route('admin.instituciones.destroy', $institucion->id) }}">
+                    <div class="col-sm-9" style="text-align: right">@if (isset($quirofano))  
+                        <form method="post" action="{{ route('admin.quirofanos.destroy', $quirofano->id) }}">
                             @method('delete')
                             @csrf
-                            <button type="submit" class="btn btn-outline-danger" title="Eliminar Institución">
+                            <button type="submit" class="btn btn-outline-danger" title="Eliminar Quirófano">
                                 Sí
                             </button>
                         </form>

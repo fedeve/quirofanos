@@ -7,7 +7,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model; 
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Institucion extends Model
+class Quirofano extends Model
 {
     use SoftDeletes;
 
@@ -20,7 +20,7 @@ class Institucion extends Model
      */
     protected $fillable = ['nombre','direccion','telefono', 'observacion' ,'cuit','color', 'mail']; 
 
-    protected $table = 'instituciones';
+    protected $table = 'quirofanos';
 
    
 }

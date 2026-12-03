@@ -25,9 +25,17 @@
                                     <label for="id">{{ trans('message.code') }}</label>
                                     {{ Form::text('id', $cirugia->id, ['id' => 'id', 'class' => 'form-control', 'placeholder' => 'id', 'readonly']) }}
                                 </div>
-
+                                <div class="form-group col-md-3">
+                                    <label for="descargar-cirugia">Detalle de cirugía</label>
+                                    <form method="get" action="{{ route('admin.cirugias.pdf', $cirugia->id) }}">
+                                        <button id="descargar-cirugia" type="submit" class="btn btn-outline-danger"
+                                            title="Descargar detalle de cirugía">
+                                            <i class="fa fa-file-pdf"></i>
+                                        </button>
+                                    </form>
+                                </div>
                                 @if ($cirugia->hasEvaluacion())
-                                    <div class="form-group col-md-3 ml-auto">
+                                    <div class="form-group col-md-6 ml-auto">
                                         <label for="id">Asociar Evaluación</label>
                                         <form method="get"
                                             action="{{ route('admin.evaluaciones_anestesicas.asociar', $cirugia->id) }}">
@@ -37,13 +45,7 @@
                                             </button>
                                         </form>
                                     </div>
-                                    <div class="form-group col-md-3">
-                                        <label for="descargar-cirugia">Detalle de cirugía</label>
-                                        <a id="descargar-cirugia" href="{{ route('admin.cirugias.pdf', $cirugia->id) }}"
-                                            class="btn btn-outline-danger" title="Descargar detalle de cirugía">
-                                            <i class="fa fa-file-pdf"></i>
-                                        </a>
-                                    </div>
+
                                 @else
                                     <div class="form-group col-md-3">
                                         <label for="id">Descargar</label>
@@ -65,13 +67,7 @@
                                             </button>
                                         </form>
                                     </div>
-                                    <div class="form-group col-md-3">
-                                        <label for="descargar-cirugia">Detalle de cirugía</label>
-                                        <a id="descargar-cirugia" href="{{ route('admin.cirugias.pdf', $cirugia->id) }}"
-                                            class="btn btn-outline-danger" title="Descargar detalle de cirugía">
-                                            <i class="fa fa-file-pdf"></i>
-                                        </a>
-                                    </div>
+
                                 @endif
                             </div>
                         @endif
@@ -86,8 +82,8 @@
 
                         <div class="row  col-md-12">
                             <div class="col-md-6 form-group has-feedback">
-                                <label for="id_institucion">Institución</label>
-                                {{ Form::select('id_institucion', $instituciones, null, ['id' => 'id_institucion', 'class' => 'form-control select2']) }}
+                                <label for="id_quirofano">Quirófano</label>
+                                {{ Form::select('id_quirofano', $quirofanos, null, ['id' => 'id_quirofano', 'class' => 'form-control select2']) }}
                                 <span class="glyphicon form-control-feedback" aria-hidden="true"></span>
                             </div>
                             <div class="col-md-6 form-group paciente-select has-feedback">

@@ -76,23 +76,23 @@ $(document).ready(function() {
           $(".paciente-select").show();
         },*/
 
-          addInstitucion: function () {
-          $(".institucion_select").hide();
-          $(".institucion_section").show();
+          addQuirofano: function () {
+          $(".quirofano_select").hide();
+          $(".quirofano_section").show();
         },
-        deleteInstitucion: function () {
-          $("#denominacion_establecimeinto").val('');
-          $(".institucion_section").hide();
-          $(".institucion_select").show(); 
+        deleteQuirofano: function () {
+          $("#nombre_quirofano").val('');
+          $(".quirofano_section").hide();
+          $(".quirofano_select").show();
         },
 
         init: function () {
        /* $(".btn-add-paciente").on("click", this.addPaciente);
         $(".btn-delete-paciente").on("click", this.deletePaciente);
         $(".paciente_section").hide();*/
-        $(".btn-add-institucion").on("click", this.addInstitucion);
-        $(".btn-delete-institucion").on("click", this.deleteInstitucion);
-        $(".institucion_section").hide();
+        $(".btn-add-quirofano").on("click", this.addQuirofano);
+        $(".btn-delete-quirofano").on("click", this.deleteQuirofano);
+        $(".quirofano_section").hide();
         }
     };
 
