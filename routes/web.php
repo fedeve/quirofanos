@@ -53,6 +53,10 @@ Route::resource('admin/especialidades', App\Http\Controllers\Admin\EspecialidadC
 Route::resource('admin/instituciones', App\Http\Controllers\Admin\InstitucionController::class)->names('admin.instituciones')->middleware('auth');
 Route::resource('admin/convenios', App\Http\Controllers\Admin\ConvenioController::class)->names('admin.convenios')->middleware('auth');
 Route::resource('admin/tipos_convenio', App\Http\Controllers\Admin\TipoConvenioController::class)->except(['show'])->names('admin.tipos_convenio')->middleware('auth');
+Route::resource('admin/medicamentos', App\Http\Controllers\Admin\MedicamentoController::class)->except(['show'])->names('admin.medicamentos')->middleware('auth');
+Route::post('admin/medicamentos/{medicamento}/movimientos', [App\Http\Controllers\Admin\MovimientoInventarioController::class, 'medicamento'])->name('admin.medicamentos.movimientos.store')->middleware('auth');
+Route::resource('admin/insumos', App\Http\Controllers\Admin\InsumoController::class)->except(['show'])->names('admin.insumos')->middleware('auth');
+Route::post('admin/insumos/{insumo}/movimientos', [App\Http\Controllers\Admin\MovimientoInventarioController::class, 'insumo'])->name('admin.insumos.movimientos.store')->middleware('auth');
 Route::resource('admin/tipos_cirugia', App\Http\Controllers\Admin\TipoCirugiaController::class)->parameters(['tipos_cirugia' => 'tipo_cirugia'])->names('admin.tipos_cirugia')->middleware('auth');
 Route::resource('admin/contactos', App\Http\Controllers\Admin\ContactoController::class)->names('admin.contactos')->middleware('auth');
 Route::get('admin/cirugias/cambiar_estado/{id}/{id_estado}', [App\Http\Controllers\Admin\CirugiaController::class, 'cambiar_estado'] )->name('admin.cirugias.cambiar_estado')->middleware('auth');

@@ -259,6 +259,148 @@
                                 </div>
                             </div>
 
+                            <div class="row col-md-12">
+                                <div class="col-12">
+                                    <h5>Medicamentos</h5>
+                                    @error('medicamentos')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                    @foreach ($errors->get('medicamentos.*') as $medicamentoErrors)
+                                        @foreach ($medicamentoErrors as $error)
+                                            <div class="text-danger">{{ $error }}</div>
+                                        @endforeach
+                                    @endforeach
+                                    <table class="table table-sm" id="medicamentos-cirugia">
+                                        <thead>
+                                            <tr>
+                                                <th>Medicamento</th>
+                                                <th style="width: 180px">Cantidad</th>
+                                                <th>Notas</th>
+                                                <th style="width: 80px">Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php
+                                                $medicamentosSeleccionados = old(
+                                                    'medicamentos',
+                                                    isset($cirugia)
+                                                        ? $cirugia->Medicamentos->map(fn ($medicamento) => [
+                                                            'id_medicamento' => $medicamento->id,
+                                                            'cantidad' => $medicamento->pivot->cantidad,
+                                                            'notas' => $medicamento->pivot->notas,
+                                                        ])->all()
+                                                        : [],
+                                                );
+                                            @endphp
+                                            @foreach ($medicamentosSeleccionados as $indice => $seleccion)
+                                                <tr>
+                                                    <td>
+                                                        <select class="form-control" name="medicamentos[{{ $indice }}][id_medicamento]" required>
+                                                            <option value="">Seleccione un medicamento</option>
+                                                            @foreach ($medicamentos_disponibles as $medicamento)
+                                                                <option value="{{ $medicamento->id }}"
+                                                                    @selected((string) ($seleccion['id_medicamento'] ?? '') === (string) $medicamento->id)>
+                                                                    {{ $medicamento->denominacion }} (stock: {{ $medicamento->stock }})
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </td>
+                                                    <td>
+                                                        <input class="form-control" type="number" min="1" step="1"
+                                                            name="medicamentos[{{ $indice }}][cantidad]"
+                                                            value="{{ $seleccion['cantidad'] ?? 1 }}" required>
+                                                    </td>
+                                                    <td>
+                                                        <textarea class="form-control" rows="1"
+                                                            name="medicamentos[{{ $indice }}][notas]">{{ $seleccion['notas'] ?? '' }}</textarea>
+                                                    </td>
+                                                    <td>
+                                                        <button type="button" class="btn btn-outline-danger quitar-medicamento"
+                                                            title="Quitar medicamento">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                    <button type="button" class="btn btn-outline-primary" id="agregar-medicamento">
+                                        <i class="fa fa-plus"></i> Agregar medicamento
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="row col-md-12 mt-3">
+                                <div class="col-12">
+                                    <h5>Insumos</h5>
+                                    @error('insumos')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                    @foreach ($errors->get('insumos.*') as $insumoErrors)
+                                        @foreach ($insumoErrors as $error)
+                                            <div class="text-danger">{{ $error }}</div>
+                                        @endforeach
+                                    @endforeach
+                                    <table class="table table-sm" id="insumos-cirugia">
+                                        <thead>
+                                            <tr>
+                                                <th>Insumo</th>
+                                                <th style="width: 180px">Cantidad</th>
+                                                <th>Notas</th>
+                                                <th style="width: 80px">Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php
+                                                $insumosSeleccionados = old(
+                                                    'insumos',
+                                                    isset($cirugia)
+                                                        ? $cirugia->Insumos->map(fn ($insumo) => [
+                                                            'id_insumo' => $insumo->id,
+                                                            'cantidad' => $insumo->pivot->cantidad,
+                                                            'notas' => $insumo->pivot->notas,
+                                                        ])->all()
+                                                        : [],
+                                                );
+                                            @endphp
+                                            @foreach ($insumosSeleccionados as $indice => $seleccion)
+                                                <tr>
+                                                    <td>
+                                                        <select class="form-control" name="insumos[{{ $indice }}][id_insumo]" required>
+                                                            <option value="">Seleccione un insumo</option>
+                                                            @foreach ($insumos_disponibles as $insumo)
+                                                                <option value="{{ $insumo->id }}"
+                                                                    @selected((string) ($seleccion['id_insumo'] ?? '') === (string) $insumo->id)>
+                                                                    {{ $insumo->denominacion }} (stock: {{ $insumo->stock }})
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </td>
+                                                    <td>
+                                                        <input class="form-control" type="number" min="1" step="1"
+                                                            name="insumos[{{ $indice }}][cantidad]"
+                                                            value="{{ $seleccion['cantidad'] ?? 1 }}" required>
+                                                    </td>
+                                                    <td>
+                                                        <textarea class="form-control" rows="1"
+                                                            name="insumos[{{ $indice }}][notas]">{{ $seleccion['notas'] ?? '' }}</textarea>
+                                                    </td>
+                                                    <td>
+                                                        <button type="button" class="btn btn-outline-danger quitar-insumo"
+                                                            title="Quitar insumo">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                    <button type="button" class="btn btn-outline-primary" id="agregar-insumo">
+                                        <i class="fa fa-plus"></i> Agregar insumo
+                                    </button>
+                                </div>
+                            </div>
+
                             <div class="row">
                                 <div class="col-sm-12  form-group has-feedback">
                                     <label for="observacion">Observaciones </label>
@@ -313,5 +455,66 @@
 
     <script src="{{ asset('admin1/cirugias/edit.js') }}"></script>
     <script src="{{ asset('admin1/cirugias/edit_paciente.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabla = document.querySelector('#medicamentos-cirugia tbody');
+            const botonAgregar = document.getElementById('agregar-medicamento');
+            const plantilla = `
+                <tr>
+                    <td>
+                        <select class="form-control" name="medicamentos[__INDEX__][id_medicamento]" required>
+                            <option value="">Seleccione un medicamento</option>
+                            @foreach ($medicamentos_disponibles as $medicamento)
+                                <option value="{{ $medicamento->id }}">{{ $medicamento->denominacion }} (stock: {{ $medicamento->stock }})</option>
+                            @endforeach
+                        </select>
+                    </td>
+                    <td><input class="form-control" type="number" min="1" step="1" name="medicamentos[__INDEX__][cantidad]" value="1" required></td>
+                    <td><textarea class="form-control" rows="1" name="medicamentos[__INDEX__][notas]"></textarea></td>
+                    <td><button type="button" class="btn btn-outline-danger quitar-medicamento" title="Quitar medicamento"><i class="fa fa-trash"></i></button></td>
+                </tr>`;
+
+            botonAgregar.addEventListener('click', function () {
+                const indice = Date.now();
+                tabla.insertAdjacentHTML('beforeend', plantilla.replaceAll('__INDEX__', indice));
+            });
+
+            tabla.addEventListener('click', function (event) {
+                const boton = event.target.closest('.quitar-medicamento');
+                if (boton) {
+                    boton.closest('tr').remove();
+                }
+            });
+
+            const tablaInsumos = document.querySelector('#insumos-cirugia tbody');
+            const botonAgregarInsumo = document.getElementById('agregar-insumo');
+            const plantillaInsumo = `
+                <tr>
+                    <td>
+                        <select class="form-control" name="insumos[__INDEX__][id_insumo]" required>
+                            <option value="">Seleccione un insumo</option>
+                            @foreach ($insumos_disponibles as $insumo)
+                                <option value="{{ $insumo->id }}">{{ $insumo->denominacion }} (stock: {{ $insumo->stock }})</option>
+                            @endforeach
+                        </select>
+                    </td>
+                    <td><input class="form-control" type="number" min="1" step="1" name="insumos[__INDEX__][cantidad]" value="1" required></td>
+                    <td><textarea class="form-control" rows="1" name="insumos[__INDEX__][notas]"></textarea></td>
+                    <td><button type="button" class="btn btn-outline-danger quitar-insumo" title="Quitar insumo"><i class="fa fa-trash"></i></button></td>
+                </tr>`;
+
+            botonAgregarInsumo.addEventListener('click', function () {
+                const indice = Date.now();
+                tablaInsumos.insertAdjacentHTML('beforeend', plantillaInsumo.replaceAll('__INDEX__', indice));
+            });
+
+            tablaInsumos.addEventListener('click', function (event) {
+                const boton = event.target.closest('.quitar-insumo');
+                if (boton) {
+                    boton.closest('tr').remove();
+                }
+            });
+        });
+    </script>
 
 @stop

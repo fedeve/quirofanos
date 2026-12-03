@@ -12,11 +12,16 @@ use App\Models\Profesional;
 use App\Models\TipoCirugia;
 use App\Models\Practica;
 use App\Models\ProfesionalAfin;
+use App\Models\Medicamento;
+use App\Models\Insumo;
 use Carbon\Carbon;
 use Faker\Extension\BloodExtension;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use JeroenNoten\LaravelAdminLte\View\Components\Widget\Card;
 
 class CirugiaController extends Controller
@@ -139,13 +144,15 @@ class CirugiaController extends Controller
 
         $practicas = Practica::orderBy('denominacion')->pluck('denominacion', 'id')->all();
         $practicas = array('' => trans('message.select')) + $practicas;
+        $medicamentos_disponibles = Medicamento::orderBy('denominacion')->get();
+        $insumos_disponibles = Insumo::orderBy('denominacion')->get();
         $hora_hasta = $hora + 1;
 
         $hora_hasta = str_pad($hora_hasta, 2, '0', STR_PAD_LEFT);
         $hora = str_pad($hora, 2, '0', STR_PAD_LEFT);
 
         return view('admin.cirugias.edit', compact(
-            'pacientes','convenios',
+            'pacientes','convenios','medicamentos_disponibles','insumos_disponibles',
             'profesionales',
             'profesionales_afines',
             'instituciones',
@@ -209,12 +216,14 @@ class CirugiaController extends Controller
 
         $practicas = Practica::orderBy('denominacion')->pluck('denominacion', 'id')->all();
         $practicas = array('' => trans('message.select')) + $practicas;
+        $medicamentos_disponibles = Medicamento::orderBy('denominacion')->get();
+        $insumos_disponibles = Insumo::orderBy('denominacion')->get();
         $hora_hasta = intval($hora_inicio_profe);
         $hora_hasta++;
         $hora_hasta = str_pad($hora_hasta, 2, '0', STR_PAD_LEFT);
 
         return view('admin.cirugias.edit', compact(
-            'pacientes','convenios',
+            'pacientes','convenios','medicamentos_disponibles','insumos_disponibles',
             'profesionales',
             'profesionales_afines',
             'instituciones',
@@ -228,9 +237,27 @@ class CirugiaController extends Controller
 
     public function store(Request $request)
     {
-
-          $url = $request->url;
+        $validated = $request->validate([
+            'medicamentos' => ['sometimes', 'array'],
+            'medicamentos.*.id_medicamento' => [
+                'required',
+                'distinct',
+                Rule::exists('medicamentos', 'id')->whereNull('deleted_at'),
+            ],
+            'medicamentos.*.cantidad' => ['required', 'integer', 'min:1'],
+            'medicamentos.*.notas' => ['nullable', 'string'],
+            'insumos' => ['sometimes', 'array'],
+            'insumos.*.id_insumo' => [
+                'required',
+                'distinct',
+                Rule::exists('insumos', 'id')->whereNull('deleted_at'),
+            ],
+            'insumos.*.cantidad' => ['required', 'integer', 'min:1'],
+            'insumos.*.notas' => ['nullable', 'string'],
+        ]);
+        $url = $request->url;
         try {
+            DB::beginTransaction();
             $cirugia = new cirugia($request->all());
               $cirugia->autorizacion = $request->input('autorizacion', 'No');
             if (isset(Auth::user()->Profesional)) {
@@ -288,14 +315,34 @@ class CirugiaController extends Controller
       
 
             $cirugia->save();
+            $this->syncInventario(
+                $cirugia,
+                $validated['medicamentos'] ?? [],
+                'cirugia_medicamentos',
+                'id_medicamento',
+                'Medicamentos',
+                Medicamento::class
+            );
+            $this->syncInventario(
+                $cirugia,
+                $validated['insumos'] ?? [],
+                'cirugia_insumos',
+                'id_insumo',
+                'Insumos',
+                Insumo::class
+            );
+            DB::commit();
 
            
        session()->flash('alert-success', trans('message.successaction'));
             return redirect($url)->with('success', 'Data saved successfully!');
         } catch (QueryException  $ex) {
-
+            DB::rollBack();
             session()->flash('alert-danger', $ex->getMessage());
             return redirect($url) ->with('error', 'Some problem occurred, please try again!');
+        } catch (\Throwable $ex) {
+            DB::rollBack();
+            throw $ex;
         }
     }
 
@@ -367,9 +414,11 @@ class CirugiaController extends Controller
 
           $convenios = Convenio::orderBy('denominacion_amigable')->pluck('denominacion_amigable', 'id')->all();
         $convenios = array('' => trans('message.select')) + $convenios; 
+          $medicamentos_disponibles = Medicamento::orderBy('denominacion')->get();
+          $insumos_disponibles = Insumo::orderBy('denominacion')->get();
 
         return view('admin.cirugias.edit', compact(
-            'cirugia','convenios',
+              'cirugia','convenios','medicamentos_disponibles','insumos_disponibles',
             'pacientes',
             'profesionales',
             'profesionales_afines',
@@ -391,8 +440,27 @@ class CirugiaController extends Controller
      */
     public function update(Request $request, $id)
     {
-          $url = $request->url;
+        $validated = $request->validate([
+            'medicamentos' => ['sometimes', 'array'],
+            'medicamentos.*.id_medicamento' => [
+                'required',
+                'distinct',
+                Rule::exists('medicamentos', 'id')->whereNull('deleted_at'),
+            ],
+            'medicamentos.*.cantidad' => ['required', 'integer', 'min:1'],
+            'medicamentos.*.notas' => ['nullable', 'string'],
+            'insumos' => ['sometimes', 'array'],
+            'insumos.*.id_insumo' => [
+                'required',
+                'distinct',
+                Rule::exists('insumos', 'id')->whereNull('deleted_at'),
+            ],
+            'insumos.*.cantidad' => ['required', 'integer', 'min:1'],
+            'insumos.*.notas' => ['nullable', 'string'],
+        ]);
+        $url = $request->url;
         try {
+            DB::beginTransaction();
             $cirugia = Cirugia::findOrFail($id);
             if ($request->nombre_paciente !== '' && $request->nombre_paciente !== null) {
                 $paciente = new Paciente();
@@ -476,14 +544,111 @@ class CirugiaController extends Controller
             $cirugia->textColor = isset($cirugia->Institucion) ? $cirugia->Institucion->color : '#5589cdff';
       
             $cirugia->save();
+            $this->syncInventario(
+                $cirugia,
+                $validated['medicamentos'] ?? [],
+                'cirugia_medicamentos',
+                'id_medicamento',
+                'Medicamentos',
+                Medicamento::class
+            );
+            $this->syncInventario(
+                $cirugia,
+                $validated['insumos'] ?? [],
+                'cirugia_insumos',
+                'id_insumo',
+                'Insumos',
+                Insumo::class
+            );
+            DB::commit();
           
             session()->flash('alert-success', trans('message.successaction'));
             return redirect($url)->with('success', 'Data saved successfully!');
         } catch (QueryException  $ex) {
-
+            DB::rollBack();
             session()->flash('alert-danger', $ex->getMessage());
             return redirect($url) ->with('error', 'Some problem occurred, please try again!');
+        } catch (\Throwable $ex) {
+            DB::rollBack();
+            throw $ex;
         }
+    }
+
+    private function syncInventario(
+        Cirugia $cirugia,
+        array $selecciones,
+        string $tablaPivot,
+        string $foreignKey,
+        string $relacion,
+        string $modelo
+    ): void
+    {
+        $existing = DB::table($tablaPivot)
+            ->where('id_cirugia', $cirugia->id)
+            ->lockForUpdate()
+            ->get()
+            ->keyBy($foreignKey);
+
+        $requested = collect($selecciones)->keyBy($foreignKey);
+        $itemIds = $existing->keys()
+            ->merge($requested->keys())
+            ->unique()
+            ->sort()
+            ->values();
+
+        $itemsPorId = $modelo::withTrashed()
+            ->whereIn('id', $itemIds)
+            ->orderBy('id')
+            ->lockForUpdate()
+            ->get()
+            ->keyBy('id');
+
+        $syncData = [];
+        foreach ($requested as $id => $seleccion) {
+            $item = $itemsPorId->get($id);
+            if (!$item) {
+                throw ValidationException::withMessages([
+                    $relacion === 'Medicamentos' ? 'medicamentos' : 'insumos' =>
+                        "Uno de los elementos seleccionados para {$relacion} ya no está disponible.",
+                ]);
+            }
+
+            $cantidadAnterior = (int) optional($existing->get($id))->cantidad;
+            $cantidadNueva = (int) $seleccion['cantidad'];
+            $diferencia = $cantidadNueva - $cantidadAnterior;
+
+            if ($diferencia > $item->stock) {
+                throw ValidationException::withMessages([
+                    $relacion === 'Medicamentos' ? 'medicamentos' : 'insumos' =>
+                        "Stock insuficiente para {$item->denominacion}. Disponible: {$item->stock}.",
+                ]);
+            }
+
+            if ($diferencia !== 0) {
+                $item->stock -= $diferencia;
+                $item->save();
+            }
+
+            $syncData[$item->id] = [
+                'id_paciente' => $cirugia->id_paciente,
+                'cantidad' => $cantidadNueva,
+                'notas' => $seleccion['notas'] ?? null,
+            ];
+        }
+
+        foreach ($existing as $id => $asignacion) {
+            if ($requested->has($id)) {
+                continue;
+            }
+
+            $item = $itemsPorId->get($id);
+            if ($item) {
+                $item->stock += (int) $asignacion->cantidad;
+                $item->save();
+            }
+        }
+
+        $cirugia->{$relacion}()->sync($syncData);
     }
 
     /**
@@ -581,9 +746,11 @@ class CirugiaController extends Controller
 
         $convenios = Convenio::orderBy('denominacion_amigable')->pluck('denominacion_amigable', 'id')->all();
         $convenios = array('' => trans('message.select')) + $convenios;
+        $medicamentos_disponibles = Medicamento::orderBy('denominacion')->get();
+        $insumos_disponibles = Insumo::orderBy('denominacion')->get();
 
         return view('admin.cirugias.edit', compact(
-            'cirugia','convenios',
+            'cirugia','convenios','medicamentos_disponibles','insumos_disponibles',
             'pacientes',
             'practicas',
             'profesionales',

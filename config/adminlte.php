@@ -303,6 +303,16 @@ return [
             'url'  => 'admin/tipos_convenio',
             'icon' => 'fas fa-fw fa-tags',
         ],
+        [
+            'text' => 'Medicamentos',
+            'url'  => 'admin/medicamentos',
+            'icon' => 'fas fa-fw fa-capsules',
+        ],
+        [
+            'text' => 'Insumos',
+            'url'  => 'admin/insumos',
+            'icon' => 'fas fa-fw fa-boxes-stacked',
+        ],
 
 
         /*['header' => 'account_settings'],

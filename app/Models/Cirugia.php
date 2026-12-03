@@ -62,6 +62,20 @@ class Cirugia extends Model
         return $this->belongsTo('App\Models\Convenio', 'id_convenio');
     }
 
+     public function Medicamentos()
+     {
+         return $this->belongsToMany(Medicamento::class, 'cirugia_medicamentos', 'id_cirugia', 'id_medicamento')
+             ->withPivot(['id_paciente', 'cantidad', 'notas'])
+             ->withTimestamps();
+     }
+
+    public function Insumos()
+    {
+        return $this->belongsToMany(Insumo::class, 'cirugia_insumos', 'id_cirugia', 'id_insumo')
+            ->withPivot(['id_paciente', 'cantidad', 'notas'])
+            ->withTimestamps();
+    }
+
     public function setFechaAttribute($value)
     {
         if(trim($value) !== '')
