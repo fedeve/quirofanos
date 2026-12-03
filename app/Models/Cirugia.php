@@ -57,6 +57,11 @@ class Cirugia extends Model
         return $this->belongsTo('App\Models\TipoCirugia', 'id_tipos_cirugia');
     }
 
+    public function Practica()
+    {
+        return $this->belongsTo(Practica::class, 'id_practica');
+    }
+
      public function Convenio()
     {
         return $this->belongsTo('App\Models\Convenio', 'id_convenio');

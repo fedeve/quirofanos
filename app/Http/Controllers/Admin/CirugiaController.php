@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use JeroenNoten\LaravelAdminLte\View\Components\Widget\Card;
+use PDF;
 
 class CirugiaController extends Controller
 {
@@ -93,6 +94,25 @@ class CirugiaController extends Controller
             'instituciones',
             'id_institucion'
         ));
+    }
+
+    public function export_pdf($id)
+    {
+        $cirugia = Cirugia::with([
+            'Paciente',
+            'Profesional',
+            'ProfesionalAfin',
+            'Institucion',
+            'EstadoCirugia',
+            'TipoCirugia',
+            'Practica',
+            'Convenio',
+            'Medicamentos',
+            'Insumos',
+        ])->findOrFail($id);
+
+        return PDF::loadView('pdf.cirugias.cirugia', compact('cirugia'))
+            ->download('cirugia_' . $cirugia->id . '.pdf');
     }
 
     public function create_fecha($hora, $minuto, $fecha)

@@ -42,6 +42,7 @@
                             <th>Estado</th>
                             <th><i class="fa fa-trash"></i></th>
                             <th><i class="fa fa-edit"></i></th>
+                            <th><i class="fa fa-file-pdf"></i></th>
                             <th colspan="1"><i class="fa fa-file"></i></th>
                             <th colspan="1"><i class="fa fa-file"></i></th>
 
@@ -86,6 +87,12 @@
                                             <i class="fa fa-edit"></i>
                                         </button>
                                     </form>
+                                </td>
+                                <td>
+                                    <a href="{{ route('admin.cirugias.pdf', $cirugia->id) }}"
+                                        class="btn btn-outline-danger" title="Descargar detalle de cirugía">
+                                        <i class="fa fa-file-pdf"></i>
+                                    </a>
                                 </td>
                                 @if ($cirugia->hasEvaluacion())
                                     <td colspan="1">

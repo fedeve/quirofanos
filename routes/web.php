@@ -33,6 +33,7 @@ Route::get('admin/cirugias/resourcescalendar', [App\Http\Controllers\Admin\Cirug
 Route::get('admin/cirugias/cronograma', [App\Http\Controllers\Admin\CirugiaController::class, 'cronograma'] )->name('admin.cirugias.cronograma')->middleware('auth');
 
 Route::get('admin/cirugias/createCirugiaPaciente/{id}', [App\Http\Controllers\Admin\CirugiaController::class, 'createCirugiaPaciente'] )->name('admin.cirugias.createCirugiaPaciente')->middleware('auth');
+Route::get('admin/cirugias/{id}/pdf', [App\Http\Controllers\Admin\CirugiaController::class, 'export_pdf'])->name('admin.cirugias.pdf')->middleware('auth');
 //Route::get('admin/pacientes/createPDF', [PacienteController::class, 'createPDF'] )->name('admin.pacientes.createPDF')->middleware('auth');
 Route::resource('admin/users', App\Http\Controllers\Admin\UserController::class)->names('admin.users')->middleware('auth');
  
