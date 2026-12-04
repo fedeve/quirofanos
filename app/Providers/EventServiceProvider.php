@@ -50,11 +50,7 @@ class EventServiceProvider extends ServiceProvider
                             'url' => 'admin/cirugias/calendario',
                             'icon' => 'fa fa-calendar',
                         ],
-                        [
-                            'text' => 'Cronograma',
-                            'url' => 'admin/cirugias/cronograma',
-                            'icon' => 'fa fa-calendar',
-                        ],
+                        
                         ],
                 ],  
                 [
