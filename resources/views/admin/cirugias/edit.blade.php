@@ -123,7 +123,14 @@
                                     <label for="telefono_paciente">Telefono</label>
                                     {{ Form::text('telefono_paciente', null, ['id' => 'telefono_paciente', 'class' => 'form-control', 'placeholder' => 'Telefono del paciente']) }}
                                 </div>
-
+  <div class="col-md-6 form-group">
+                                    <label for="dni_paciente">DNI</label>
+                                    {{ Form::text('dni_paciente', null, ['id' => 'dni_paciente', 'class' => 'form-control', 'placeholder' => 'DNI del paciente']) }}
+                                </div>
+                                <div class=" col-md-6 form-group">
+                                    <label for="numero_afiliado">Numero de Afiliado</label>
+                                    {{ Form::text('numero_afiliado', null, ['id' => 'numero_afiliado', 'class' => 'form-control', 'placeholder' => 'Numero de afiliado']) }}
+                                </div>
                             </div>
                             <hr style="background-color:blue ; height: 1px">
                         </div>

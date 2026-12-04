@@ -287,6 +287,8 @@ class CirugiaController extends Controller
                 $paciente = new Paciente();
                 $paciente->nombre = $request->nombre_paciente;
                 $paciente->telefono = $request->telefono_paciente;
+                $paciente->dni = $request->dni_paciente;
+                $paciente->numero_afiliado = $request->numero_afiliado;
 
                 $paciente->save();
 
@@ -486,7 +488,8 @@ class CirugiaController extends Controller
                 $paciente = new Paciente();
                 $paciente->nombre = $request->nombre_paciente;
                 $paciente->telefono = $request->telefono_paciente;
-
+                $paciente->dni = $request->dni_paciente;
+                $paciente->numero_afiliado = $request->numero_afiliado;
                 $paciente->save();
 
                 $cirugia->id_paciente = $paciente->id;
