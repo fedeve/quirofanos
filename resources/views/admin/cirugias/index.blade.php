@@ -7,6 +7,10 @@
 @stop
 
 @section('content')
+    @if ($errors->has('archivo'))
+        <div class="alert alert-danger">{{ $errors->first('archivo') }}</div>
+    @endif
+
     <div class="card">
         <a href="{{ route('admin.cirugias.create') }}" title="Crear nueva cirugía"
             style="position:fixed;	width:60px;	height:60px; top:57px;	right:40px;
@@ -43,8 +47,10 @@
                             <th><i class="fa fa-trash"></i></th>
                             <th><i class="fa fa-edit"></i></th>
                             <th><i class="fa fa-file-pdf"></i></th>
-                            <th colspan="1"><i class="fa fa-file"></i></th>
-                            <th colspan="1"><i class="fa fa-file"></i></th>
+                            <th><i class="fa fa-file"></i></th>
+                            <th><i class="fa fa-file"></i></th>
+                            <th class="all">Protocolo quirúrgico</th>
+                            <th class="all">Protocolo anestésico</th>
 
                         </tr>
                     </thead>
@@ -95,20 +101,18 @@
                                     </a>
                                 </td>
                                 @if ($cirugia->hasEvaluacion())
-                                    <td colspan="1">
+                                    <td>
                                         <form method="get"
                                             action="{{ route('admin.evaluaciones_anestesicas.asociar', $cirugia->id) }}">
                                             <button type="submit" class="btn btn-outline-primary"
-                                                title="Asociar Evaluacion" {{ $cirugia->hasEvaluacion() ? '' : 'disabled' }}>
+                                                title="Asociar Evaluacion">
                                                 <i class="fa fa-file"></i>
                                             </button>
                                         </form>
                                     </td>
-                                    <td colspan="1">
-
-                                    </td>
+                                    <td></td>
                                 @else
-                                    <td colspan="1">
+                                    <td>
                                         <form method="get"
                                             action="{{ route('admin.evaluaciones_anestesicas.export_evaluacion_pdf', ['id' => $cirugia->getEvaluacion(), 'mode' => 'pdf']) }}">
                                             <button type="submit" class="btn btn-outline-danger"
@@ -117,8 +121,7 @@
                                             </button>
                                         </form>
                                     </td>
-                                    <td colspan="1">
-
+                                    <td>
                                         <form method="get"
                                             action="{{ route('admin.evaluaciones_anestesicas.edit', $cirugia->getEvaluacion()) }}">
                                             <button type="submit" class="btn btn-outline-success"
@@ -128,6 +131,33 @@
                                         </form>
                                     </td>
                                 @endif
+                                @foreach ([
+                                    'quirurgico' => ['path' => 'protocolo_quirurgico_path', 'name' => 'protocolo_quirurgico_nombre', 'label' => 'Protocolo quirúrgico'],
+                                    'anestesico' => ['path' => 'protocolo_anestesico_path', 'name' => 'protocolo_anestesico_nombre', 'label' => 'Protocolo anestésico'],
+                                ] as $tipo => $protocolo)
+                                    <td class="all">
+                                        @if ($cirugia->{$protocolo['path']})
+                                            <div class="mb-1">
+                                                <span class="text-success">Cargado</span>
+                                                <a href="{{ route('admin.cirugias.protocolos.download', ['id' => $cirugia->id, 'type' => $tipo]) }}"
+                                                    title="Descargar {{ $protocolo['label'] }}">
+                                                    {{ $cirugia->{$protocolo['name']} }}
+                                                </a>
+                                            </div>
+                                        @else
+                                            <div class="text-muted mb-1">Sin cargar</div>
+                                        @endif
+                                        <form method="post" enctype="multipart/form-data"
+                                            action="{{ route('admin.cirugias.protocolos.upload', ['id' => $cirugia->id, 'type' => $tipo]) }}">
+                                            @csrf
+                                            <input type="file" name="archivo" required>
+                                            <small class="form-text text-muted">Máximo 80 MB</small>
+                                            <button type="submit" class="btn btn-sm btn-outline-primary mt-1">
+                                                Cargar
+                                            </button>
+                                        </form>
+                                    </td>
+                                @endforeach
                             </tr>
                         @endforeach
                     </tbody>

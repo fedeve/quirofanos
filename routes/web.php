@@ -34,6 +34,10 @@ Route::get('admin/cirugias/cronograma', [App\Http\Controllers\Admin\CirugiaContr
 
 Route::get('admin/cirugias/createCirugiaPaciente/{id}', [App\Http\Controllers\Admin\CirugiaController::class, 'createCirugiaPaciente'] )->name('admin.cirugias.createCirugiaPaciente')->middleware('auth');
 Route::get('admin/cirugias/{id}/pdf', [App\Http\Controllers\Admin\CirugiaController::class, 'export_pdf'])->name('admin.cirugias.pdf')->middleware('auth');
+Route::post('admin/cirugias/{id}/protocolos/{type}', [App\Http\Controllers\Admin\CirugiaController::class, 'uploadProtocol'])
+    ->where('type', 'quirurgico|anestesico')->name('admin.cirugias.protocolos.upload')->middleware('auth');
+Route::get('admin/cirugias/{id}/protocolos/{type}', [App\Http\Controllers\Admin\CirugiaController::class, 'downloadProtocol'])
+    ->where('type', 'quirurgico|anestesico')->name('admin.cirugias.protocolos.download')->middleware('auth');
 //Route::get('admin/pacientes/createPDF', [PacienteController::class, 'createPDF'] )->name('admin.pacientes.createPDF')->middleware('auth');
 Route::resource('admin/users', App\Http\Controllers\Admin\UserController::class)->names('admin.users')->middleware('auth');
  

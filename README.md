@@ -71,6 +71,10 @@ cp .env.example .env
 ```
 _Configure la base de datos y las demas variables de entorno en el archivo .env_
 
+### Archivos de protocolos quirúrgicos
+
+Para permitir archivos de hasta 80 MB, configure PHP con `upload_max_filesize=80M` y `post_max_size=162M` (o valores superiores) y reinicie Apache. El tamaño de la solicitud admite cargar ambos protocolos de 80 MB en el mismo envío; la aplicación valida individualmente cada archivo con un máximo de 80 MB.
+
 _Genere una nueva Key para el protecto con_
 
 ```

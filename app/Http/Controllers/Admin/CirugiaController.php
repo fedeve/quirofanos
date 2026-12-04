@@ -17,9 +17,11 @@ use App\Models\Insumo;
 use Carbon\Carbon;
 use Faker\Extension\BloodExtension;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use JeroenNoten\LaravelAdminLte\View\Components\Widget\Card;
@@ -94,6 +96,120 @@ class CirugiaController extends Controller
             'quirofanos',
             'id_quirofano'
         ));
+    }
+
+    public function uploadProtocol(Request $request, $id, $type)
+    {
+        $request->validate([
+            'archivo' => ['required', 'file', 'max:81920'],
+        ]);
+
+        $cirugia = Cirugia::findOrFail($id);
+        [, $oldPath] = $this->replaceProtocolFile($cirugia, $type, $request->file('archivo'));
+
+        if ($oldPath) {
+            Storage::disk('local')->delete($oldPath);
+        }
+
+        return redirect()->back()->with('success', 'Protocolo cargado correctamente.');
+    }
+
+    public function downloadProtocol($id, $type)
+    {
+        $cirugia = Cirugia::findOrFail($id);
+        $fields = $this->protocolFields($type);
+        $path = $cirugia->{$fields['path']};
+
+        if (!$path || !Storage::disk('local')->exists($path)) {
+            abort(404, 'Archivo no encontrado.');
+        }
+
+        return Storage::disk('local')->download(
+            $path,
+            $cirugia->{$fields['name']} ?: basename($path)
+        );
+    }
+
+    private function protocolFields($type)
+    {
+        $fields = [
+            'quirurgico' => [
+                'path' => 'protocolo_quirurgico_path',
+                'name' => 'protocolo_quirurgico_nombre',
+            ],
+            'anestesico' => [
+                'path' => 'protocolo_anestesico_path',
+                'name' => 'protocolo_anestesico_nombre',
+            ],
+        ];
+
+        if (!isset($fields[$type])) {
+            abort(404);
+        }
+
+        return $fields[$type];
+    }
+
+    private function replaceProtocolFile(Cirugia $cirugia, $type, UploadedFile $file)
+    {
+        $fields = $this->protocolFields($type);
+        $oldPath = $cirugia->{$fields['path']};
+        $newPath = $file->store('cirugias/' . $cirugia->id, 'local');
+
+        if (!$newPath) {
+            throw new \RuntimeException('No se pudo guardar el archivo del protocolo.');
+        }
+
+        try {
+            $cirugia->{$fields['path']} = $newPath;
+            $cirugia->{$fields['name']} = $file->getClientOriginalName();
+            $cirugia->save();
+        } catch (\Throwable $exception) {
+            Storage::disk('local')->delete($newPath);
+            throw $exception;
+        }
+
+        return [$newPath, $oldPath];
+    }
+
+    private function persistProtocolUploads(Cirugia $cirugia, Request $request)
+    {
+        $newPaths = [];
+        $oldPaths = [];
+
+        try {
+            foreach ([
+                'protocolo_quirurgico' => 'quirurgico',
+                'protocolo_anestesico' => 'anestesico',
+            ] as $input => $type) {
+                if (!$request->hasFile($input)) {
+                    continue;
+                }
+
+                [$newPath, $oldPath] = $this->replaceProtocolFile(
+                    $cirugia,
+                    $type,
+                    $request->file($input)
+                );
+                $newPaths[] = $newPath;
+
+                if ($oldPath) {
+                    $oldPaths[] = $oldPath;
+                }
+            }
+        } catch (\Throwable $exception) {
+            $this->deleteProtocolFiles($newPaths);
+            throw $exception;
+        }
+
+        return [$newPaths, $oldPaths];
+    }
+
+    private function deleteProtocolFiles(array $paths)
+    {
+        if ($paths) {
+            Storage::disk('local')->delete($paths);
+        }
     }
 
     public function export_pdf($id)
@@ -258,6 +374,8 @@ class CirugiaController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'protocolo_quirurgico' => ['nullable', 'file', 'max:81920'],
+            'protocolo_anestesico' => ['nullable', 'file', 'max:81920'],
             'medicamentos' => ['sometimes', 'array'],
             'medicamentos.*.id_medicamento' => [
                 'required',
@@ -276,6 +394,9 @@ class CirugiaController extends Controller
             'insumos.*.notas' => ['nullable', 'string'],
         ]);
         $url = $request->url;
+        $newProtocolPaths = [];
+        $oldProtocolPaths = [];
+        $transactionCommitted = false;
         try {
             DB::beginTransaction();
             $cirugia = new cirugia($request->all());
@@ -353,17 +474,30 @@ class CirugiaController extends Controller
                 'Insumos',
                 Insumo::class
             );
+            [$newProtocolPaths, $oldProtocolPaths] = $this->persistProtocolUploads($cirugia, $request);
             DB::commit();
+            $transactionCommitted = true;
+            $this->deleteProtocolFiles($oldProtocolPaths);
 
            
        session()->flash('alert-success', trans('message.successaction'));
             return redirect($url)->with('success', 'Data saved successfully!');
         } catch (QueryException  $ex) {
-            DB::rollBack();
+            if (DB::transactionLevel() > 0) {
+                DB::rollBack();
+            }
+            if (!$transactionCommitted) {
+                $this->deleteProtocolFiles($newProtocolPaths);
+            }
             session()->flash('alert-danger', $ex->getMessage());
             return redirect($url) ->with('error', 'Some problem occurred, please try again!');
         } catch (\Throwable $ex) {
-            DB::rollBack();
+            if (DB::transactionLevel() > 0) {
+                DB::rollBack();
+            }
+            if (!$transactionCommitted) {
+                $this->deleteProtocolFiles($newProtocolPaths);
+            }
             throw $ex;
         }
     }
@@ -463,6 +597,8 @@ class CirugiaController extends Controller
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
+            'protocolo_quirurgico' => ['nullable', 'file', 'max:81920'],
+            'protocolo_anestesico' => ['nullable', 'file', 'max:81920'],
             'medicamentos' => ['sometimes', 'array'],
             'medicamentos.*.id_medicamento' => [
                 'required',
@@ -481,6 +617,9 @@ class CirugiaController extends Controller
             'insumos.*.notas' => ['nullable', 'string'],
         ]);
         $url = $request->url;
+        $newProtocolPaths = [];
+        $oldProtocolPaths = [];
+        $transactionCommitted = false;
         try {
             DB::beginTransaction();
             $cirugia = Cirugia::findOrFail($id);
@@ -583,16 +722,29 @@ class CirugiaController extends Controller
                 'Insumos',
                 Insumo::class
             );
+            [$newProtocolPaths, $oldProtocolPaths] = $this->persistProtocolUploads($cirugia, $request);
             DB::commit();
+            $transactionCommitted = true;
+            $this->deleteProtocolFiles($oldProtocolPaths);
           
             session()->flash('alert-success', trans('message.successaction'));
             return redirect($url)->with('success', 'Data saved successfully!');
         } catch (QueryException  $ex) {
-            DB::rollBack();
+            if (DB::transactionLevel() > 0) {
+                DB::rollBack();
+            }
+            if (!$transactionCommitted) {
+                $this->deleteProtocolFiles($newProtocolPaths);
+            }
             session()->flash('alert-danger', $ex->getMessage());
             return redirect($url) ->with('error', 'Some problem occurred, please try again!');
         } catch (\Throwable $ex) {
-            DB::rollBack();
+            if (DB::transactionLevel() > 0) {
+                DB::rollBack();
+            }
+            if (!$transactionCommitted) {
+                $this->deleteProtocolFiles($newProtocolPaths);
+            }
             throw $ex;
         }
     }

@@ -73,9 +73,9 @@
                         @endif
 
                         @if (isset($cirugia->id))
-                            {{ Form::model($cirugia, ['route' => ['admin.cirugias.update', $cirugia->id], 'method' => 'PUT', 'role' => 'form', 'data-toggle' => 'validator']) }}
+                            {{ Form::model($cirugia, ['route' => ['admin.cirugias.update', $cirugia->id], 'method' => 'PUT', 'role' => 'form', 'data-toggle' => 'validator', 'files' => true]) }}
                         @else
-                            {{ Form::open(['route' => 'admin.cirugias.store', 'method' => 'POST', 'role' => 'form', 'data-toggle' => 'validator']) }}
+                            {{ Form::open(['route' => 'admin.cirugias.store', 'method' => 'POST', 'role' => 'form', 'data-toggle' => 'validator', 'files' => true]) }}
                         @endif
                         {{ Form::hidden('url', URL::previous()) }}
 
@@ -416,6 +416,33 @@
                                         <i class="fa fa-plus"></i> Agregar insumo
                                     </button>
                                 </div>
+                            </div>
+
+                            <div class="row">
+                                @foreach ([
+                                    'quirurgico' => ['input' => 'protocolo_quirurgico', 'path' => 'protocolo_quirurgico_path', 'name' => 'protocolo_quirurgico_nombre', 'label' => 'Protocolo quirúrgico'],
+                                    'anestesico' => ['input' => 'protocolo_anestesico', 'path' => 'protocolo_anestesico_path', 'name' => 'protocolo_anestesico_nombre', 'label' => 'Protocolo anestésico'],
+                                ] as $tipo => $protocolo)
+                                    <div class="col-md-6 form-group">
+                                        <label for="{{ $protocolo['input'] }}">{{ $protocolo['label'] }}</label>
+                                        @if (isset($cirugia->id) && $cirugia->{$protocolo['path']})
+                                            <div class="mb-2">
+                                                <span class="text-success">Cargado:</span>
+                                                <a href="{{ route('admin.cirugias.protocolos.download', ['id' => $cirugia->id, 'type' => $tipo]) }}">
+                                                    {{ $cirugia->{$protocolo['name']} }}
+                                                </a>
+                                            </div>
+                                        @else
+                                            <div class="text-muted mb-2">Sin cargar</div>
+                                        @endif
+                                        <input type="file" class="form-control" id="{{ $protocolo['input'] }}"
+                                            name="{{ $protocolo['input'] }}">
+                                        <small class="form-text text-muted">Máximo 80 MB. Si ya hay un archivo, solo se reemplaza al seleccionar uno nuevo.</small>
+                                        @error($protocolo['input'])
+                                            <span class="text-danger">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                @endforeach
                             </div>
 
                             <div class="row">
