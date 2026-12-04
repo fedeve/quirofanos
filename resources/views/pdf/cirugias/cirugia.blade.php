@@ -29,6 +29,7 @@
     @endphp
     <table>
         <tr><th>Paciente</th><td>{{ optional($cirugia->Paciente)->nombre ?? '—' }}</td><th>Teléfono</th><td>{{ optional($cirugia->Paciente)->telefono ?? '—' }}</td></tr>
+        <tr><th>DNI</th><td>{{ optional($cirugia->Paciente)->dni ?? '—' }}</td><th>Número de afiliado</th><td>{{ optional($cirugia->Paciente)->numero_afiliado ?? '—' }}</td></tr>
         <tr><th>Anestesiólogo</th><td>{{ optional($cirugia->Profesional)->nombre ?? '—' }}{{ optional($cirugia->Profesional)->matricula ? ' (Matrícula: ' . $cirugia->Profesional->matricula . ')' : '' }}</td><th>Cirujano</th><td>{{ optional($cirugia->ProfesionalAfin)->nombre ?? '—' }}{{ optional($cirugia->ProfesionalAfin)->matricula ? ' (Matrícula: ' . $cirugia->ProfesionalAfin->matricula . ')' : '' }}</td></tr>
         <tr><th>Quirófano</th><td>{{ optional($cirugia->Quirofano)->nombre ?? '—' }}</td><th>Convenio</th><td>{{ optional($cirugia->Convenio)->denominacion_amigable ?? optional($cirugia->Convenio)->denominacion ?? '—' }}</td></tr>
         <tr><th>Fecha</th><td>{{ $cirugia->fecha ?? '—' }}</td><th>Horario</th><td>{{ $horarioInicio }} a {{ $horarioFin }}</td></tr>
